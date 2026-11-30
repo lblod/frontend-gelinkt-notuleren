@@ -11,7 +11,7 @@ catalog:
   '@lblod/ember-rdfa-editor-lblod-plugins': 39.3.0
   '@glint/template': ^1.9.0
   '@lblod/ember-rdfa-editor': 13.20.1
-  '@lblod/say-ar-design-plugin': 3.1.0
+  '@lblod/say-ar-design-plugin': 3.1.0-dev.469420c20e471885aa64a4de810aeb39d10b9378
   '@lblod/say-roadsign-regulation-plugin': 3.1.0-dev.048db243d4fb02260bb3080f6810bde0f83126d5
   '@nullvoxpopuli/ember-composable-helpers': ^5.3.2
   '@tsconfig/ember': ^3.0.12
@@ -71,3 +71,4 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - '@lblod/ember-rdfa-editor-lblod-plugins'
   - '@lblod/ember-rdfa-editor'
+  - '@lblod/say-ar-design-plugin@3.1.0-dev.469420c20e471885aa64a4de810aeb39d10b9378'
