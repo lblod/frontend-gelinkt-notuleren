@@ -84,4 +84,5 @@ inflector.irregular(
 );
 inflector.irregular('custom-voting', 'custom-votings');
 inflector.irregular('ar-design', 'ar-designs');
+inflector.uncountable('instruction');
 inflector.irregular('measure', 'measures');
