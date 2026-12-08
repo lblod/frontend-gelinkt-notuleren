@@ -75,6 +75,7 @@ import userMay from 'frontend-gelinkt-notuleren/helpers/user-may';
 import DatePopoverContainer from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/date/floating-date-container';
 import { queryVariables } from '@lblod/say-roadsign-regulation-plugin/plugin/queries/variable';
 import ENV from 'frontend-gelinkt-notuleren/config/environment';
+import type { Variable } from '@lblod/say-roadsign-regulation-plugin/plugin/schemas/variable';
 
 interface AgendapointEditSig {
   Args: {
@@ -579,6 +580,7 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
                 @controller={{container.controller}}
                 @designQuery={{this.arDesignQuery}}
                 @processDocumentHeadlessly={{this.agendapointEditor.processDocumentHeadlessly}}
+                @instructionVariableQuery={{this.instructionVariableQueryWithMow}}
               />
             {{/if}}
             <StandardTemplateCard
