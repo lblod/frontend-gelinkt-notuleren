@@ -43,8 +43,8 @@ catalogs:
       specifier: 3.1.0
       version: 3.1.0
     '@lblod/say-roadsign-regulation-plugin':
-      specifier: 3.1.0
-      version: 3.1.0
+      specifier: 3.2.0
+      version: 3.2.0
     '@nullvoxpopuli/ember-composable-helpers':
       specifier: ^5.3.2
       version: 5.3.2
@@ -304,10 +304,10 @@ importers:
         version: 39.3.0(d2ae28cb29e3e3acccdea9c35ebe089a)
       '@lblod/say-ar-design-plugin':
         specifier: 'catalog:'
-        version: 3.1.0(5407320565db2a44143b4be4422b3539)
+        version: 3.1.0(bb95523f8135dc25d4ad58823a10b020)
       '@lblod/say-roadsign-regulation-plugin':
         specifier: 'catalog:'
-        version: 3.1.0(620cd22f169b1003896c41871ae3b993)
+        version: 3.2.0(620cd22f169b1003896c41871ae3b993)
       '@lblod/template-uuid-instantiator':
         specifier: ^1.0.3
         version: 1.0.3
@@ -2136,8 +2136,8 @@ packages:
       '@glint/template':
         optional: true
 
-  '@lblod/say-roadsign-regulation-plugin@3.1.0':
-    resolution: {integrity: sha512-UL9TuPTKCM0TgmaSLf7THU+ciLCxZOal4LaWu8+3PGN6jEtUUaGov/5U1KHkfEHlhSLf6tuxYCUM8tQOMOgcZg==}
+  '@lblod/say-roadsign-regulation-plugin@3.2.0':
+    resolution: {integrity: sha512-4lynjiVrkon9UegY6f+6F3Srciqxpa3tIHXi8qsKgNQbSQbic4w9v4js6aB/VCMzBu1bDfcpQBleSglT+fJ0vQ==}
     peerDependencies:
       '@appuniversum/ember-appuniversum': ^3.11.0 || ^4.2.1
       '@ember/test-helpers': ^2.9.4 || ^3.2.1 || ^4.0.2 || ^5.0.0
@@ -13006,7 +13006,7 @@ snapshots:
       '@rdfjs/data-model': 1.3.4
       '@rdfjs/dataset': 1.1.1
 
-  '@lblod/say-ar-design-plugin@3.1.0(5407320565db2a44143b4be4422b3539)':
+  '@lblod/say-ar-design-plugin@3.1.0(bb95523f8135dc25d4ad58823a10b020)':
     dependencies:
       '@appuniversum/ember-appuniversum': 3.19.0(@ember/test-helpers@3.3.1(@babel/core@7.29.7(supports-color@8.1.1))(@glint/template@1.9.0)(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@glint/template@1.9.0)(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.111.1(postcss@8.5.14)(uglify-js@3.19.3)))(supports-color@8.1.1)(webpack@5.111.1(postcss@8.5.14)(uglify-js@3.19.3)))(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@glimmer/tracking@1.1.2)(@glint/template@1.9.0)(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@glint/template@1.9.0)(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.111.1(postcss@8.5.14)(uglify-js@3.19.3)))(eslint@9.39.4(jiti@2.6.1)(supports-color@8.1.1))(miragejs@0.1.48)(supports-color@8.1.1)(tracked-built-ins@4.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(webpack@5.111.1(postcss@8.5.14)(uglify-js@3.19.3))
       '@ember/optional-features': 2.3.0(supports-color@8.1.1)
@@ -13017,7 +13017,7 @@ snapshots:
       '@glimmer/tracking': 1.1.2
       '@glint/tsserver-plugin': 2.1.0(supports-color@8.1.1)
       '@lblod/ember-rdfa-editor': 13.20.1(347b6d14265065eefcf781b7e8ed9b70)
-      '@lblod/say-roadsign-regulation-plugin': 3.1.0(620cd22f169b1003896c41871ae3b993)
+      '@lblod/say-roadsign-regulation-plugin': 3.2.0(620cd22f169b1003896c41871ae3b993)
       decorator-transforms: 2.4.0(@babel/core@7.29.7(supports-color@8.1.1))
       ember-basic-dropdown: 8.11.1(26009a7adc2f70039d83d28365db8c36)
       ember-cli-babel: 8.3.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1)
@@ -13043,7 +13043,7 @@ snapshots:
       - supports-color
       - typescript
 
-  '@lblod/say-roadsign-regulation-plugin@3.1.0(620cd22f169b1003896c41871ae3b993)':
+  '@lblod/say-roadsign-regulation-plugin@3.2.0(620cd22f169b1003896c41871ae3b993)':
     dependencies:
       '@appuniversum/ember-appuniversum': 3.19.0(@ember/test-helpers@3.3.1(@babel/core@7.29.7(supports-color@8.1.1))(@glint/template@1.9.0)(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@glint/template@1.9.0)(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.111.1(postcss@8.5.14)(uglify-js@3.19.3)))(supports-color@8.1.1)(webpack@5.111.1(postcss@8.5.14)(uglify-js@3.19.3)))(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@glimmer/tracking@1.1.2)(@glint/template@1.9.0)(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@glint/template@1.9.0)(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.111.1(postcss@8.5.14)(uglify-js@3.19.3)))(eslint@9.39.4(jiti@2.6.1)(supports-color@8.1.1))(miragejs@0.1.48)(supports-color@8.1.1)(tracked-built-ins@4.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(webpack@5.111.1(postcss@8.5.14)(uglify-js@3.19.3))
       '@ember/optional-features': 2.3.0(supports-color@8.1.1)
