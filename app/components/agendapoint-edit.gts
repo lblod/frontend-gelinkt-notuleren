@@ -73,6 +73,9 @@ import type { ArDesignQuery } from '@lblod/say-ar-design-plugin/plugin/types';
 import type ArDesignLoaderService from 'frontend-gelinkt-notuleren/services/ar-design-loader';
 import userMay from 'frontend-gelinkt-notuleren/helpers/user-may';
 import DatePopoverContainer from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/date/floating-date-container';
+import { queryVariables } from '@lblod/say-roadsign-regulation-plugin/plugin/queries/variable';
+import ENV from 'frontend-gelinkt-notuleren/config/environment';
+import type { Variable } from '@lblod/say-roadsign-regulation-plugin/plugin/schemas/variable';
 
 interface AgendapointEditSig {
   Args: {
@@ -392,6 +395,15 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
     return this.arDesignLoader.findDesigns(pagination);
   };
 
+  instructionVariableQueryWithMow = (uri: string): Promise<Variable[]> => {
+    if (!uri) {
+      return Promise.resolve([]);
+    }
+    return queryVariables(ENV['mowRegistryEndpoint'], {
+      templateUri: uri,
+    });
+  };
+
   <template>
     {{#if this.editorDocument}}
       <AppChrome
@@ -568,6 +580,7 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
                 @controller={{container.controller}}
                 @designQuery={{this.arDesignQuery}}
                 @processDocumentHeadlessly={{this.agendapointEditor.processDocumentHeadlessly}}
+                @instructionVariableQuery={{this.instructionVariableQueryWithMow}}
               />
             {{/if}}
             <StandardTemplateCard
