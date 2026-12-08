@@ -1,5 +1,17 @@
 # frontend-gelinkt-notuleren
 
+## 5.87.0
+
+### Minor Changes
+
+- [#945](https://github.com/lblod/frontend-gelinkt-notuleren/pull/945) [`d36f47c`](https://github.com/lblod/frontend-gelinkt-notuleren/commit/d36f47c141a0a5418be367bbd3540c481858af0d) Thanks [@lagartoverde](https://github.com/lagartoverde)! - bump editor to [13.21.0](https://github.com/lblod/ember-rdfa-editor/releases/tag/@lblod/ember-rdfa-editor@13.21.0)
+
+- [#947](https://github.com/lblod/frontend-gelinkt-notuleren/pull/947) [`00c4492`](https://github.com/lblod/frontend-gelinkt-notuleren/commit/00c4492a083910dbb3cf42098e3d9e6ed30ce408) Thanks [@lagartoverde](https://github.com/lagartoverde)! - Bump AR design plugin to [4.0.0](https://github.com/lblod/ember-rdfa-editor/releases/tag/@lblod/say-ar-design-plugin@4.0.0)
+
+- [#946](https://github.com/lblod/frontend-gelinkt-notuleren/pull/946) [`68da959`](https://github.com/lblod/frontend-gelinkt-notuleren/commit/68da95998cab3a7f2aa68b7b4974535e19d5a2ef) Thanks [@kobemertens](https://github.com/kobemertens)! - Add tags filter to template-selector
+
+- [#945](https://github.com/lblod/frontend-gelinkt-notuleren/pull/945) [`e36b10d`](https://github.com/lblod/frontend-gelinkt-notuleren/commit/e36b10df2569586c074f6ffcb45dce9be589b39e) Thanks [@lagartoverde](https://github.com/lagartoverde)! - Bump RR plugin to [3.2.0](https://github.com/lblod/ember-rdfa-editor/releases/tag/@lblod/say-roadsign-regulation-plugin@3.2.0)
+
 ## 5.86.0
 
 ### Minor Changes
