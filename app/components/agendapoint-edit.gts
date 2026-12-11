@@ -69,7 +69,6 @@ import RegulatoryStatementsSidebarInsert from 'frontend-gelinkt-notuleren/compon
 import type ZittingModel from 'frontend-gelinkt-notuleren/models/zitting';
 import AgendapointDocumentInformationModal from 'frontend-gelinkt-notuleren/components/agendapoint-document-information-modal';
 import type { GetContextualActionGroups } from '@lblod/ember-rdfa-editor/plugins/contextual-actions';
-import type { ArDesignQuery } from '@lblod/say-ar-design-plugin/plugin/types';
 import type ArDesignLoaderService from 'frontend-gelinkt-notuleren/services/ar-design-loader';
 import userMay from 'frontend-gelinkt-notuleren/helpers/user-may';
 import DatePopoverContainer from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/date/floating-date-container';
@@ -391,10 +390,6 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
     await this.saveTask.perform();
   };
 
-  arDesignQuery: ArDesignQuery = (pagination) => {
-    return this.arDesignLoader.findDesigns(pagination);
-  };
-
   instructionVariableQueryWithMow = (uri: string): Promise<Variable[]> => {
     if (!uri) {
       return Promise.resolve([]);
@@ -578,7 +573,7 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
             {{#if (featureFlag 'arImport')}}
               <ArImporterSidebarWidget
                 @controller={{container.controller}}
-                @designQuery={{this.arDesignQuery}}
+                @designQuery={{this.arDesignLoader.query}}
                 @processDocumentHeadlessly={{this.agendapointEditor.processDocumentHeadlessly}}
                 @instructionVariableQuery={{this.instructionVariableQueryWithMow}}
               />
