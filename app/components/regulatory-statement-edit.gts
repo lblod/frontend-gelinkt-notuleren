@@ -178,6 +178,7 @@ import { getContextualActionGroups as locationActionsGroups } from '@lblod/ember
 import { getCodelistActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/contextual-actions/codelist';
 import { getPersonActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/contextual-actions/person';
 import { lmbModalsPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lmb-plugin';
+import { structureDndPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/structure-plugin/structure-dnd';
 import userMay from 'frontend-gelinkt-notuleren/helpers/user-may';
 
 interface RegulatoryStatementEditSig {
@@ -309,6 +310,7 @@ export default class RegulatoryStatementEdit extends Component<RegulatoryStateme
       variableAutofillerPlugin(this.config.autofilledVariable),
       locationModalsPlugin(),
       lmbModalsPlugin(),
+      structureDndPlugin(),
     ];
   }
 
