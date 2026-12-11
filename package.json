@@ -68,7 +68,7 @@
     "@lblod/ember-mock-login": "^0.14.0",
     "@lblod/ember-rdfa-editor": "catalog:",
     "@lblod/ember-rdfa-editor-lblod-plugins": "catalog:",
-    "@lblod/say-ar-design-plugin": "catalog:",
+    "@lblod/say-ar-design-plugin": "3.1.0-dev.d4240b68538f44f6f22a3577f057a594f4758fa9",
     "@lblod/say-roadsign-regulation-plugin": "catalog:",
     "@lblod/template-uuid-instantiator": "^1.0.3",
     "@nullvoxpopuli/ember-composable-helpers": "catalog:",
