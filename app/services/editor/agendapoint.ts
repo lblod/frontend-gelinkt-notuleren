@@ -161,6 +161,7 @@ import { getPlaceDescriptionActionGroups } from '@lblod/ember-rdfa-editor-lblod-
 import { getCodelistActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/contextual-actions/codelist';
 import type { GetContextualActionGroups } from '@lblod/ember-rdfa-editor/plugins/contextual-actions';
 import { locationModalsPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin';
+import { structureDndPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/structure-plugin/structure-dnd';
 import { getContextualActionGroups as locationActionsGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/contextual-actions';
 import { emptyBlockPlaceholder } from '@lblod/ember-rdfa-editor/plugins/empty-block-placeholder';
 import { getPersonActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/contextual-actions/person';
@@ -549,6 +550,7 @@ export default class AgendapointEditorService extends Service {
       locationModalsPlugin(),
       emptyBlockPlaceholder(),
       lmbModalsPlugin(),
+      structureDndPlugin(),
     ];
 
     // The autofiller plugin messes with the headless editor by appending a transaction just
