@@ -95,6 +95,7 @@ interface Sig {
     contextualActionGroupGetters?: GetContextualActionGroups;
   };
   Blocks: {
+    sidebarLeft: [{ controller: SayController }];
     toolbar: [{ controller: SayController }];
     sidebarCollapsible: [{ controller: SayController }];
     sidebar: [{ controller: SayController }];
@@ -263,6 +264,9 @@ export default class RdfaEditorContainerComponent extends Component<Sig> {
           @controller={{this.controller}}
           @editorOptions={{hash showPaper=true showToolbarBottom=false}}
         >
+          <:sidebarLeft as |container|>
+            {{yield (hash controller=container.controller) to='sidebarLeft'}}
+          </:sidebarLeft>
           <:toolbar as |container|>
             <ResponsiveToolbar>
               <:main as |Tb|>

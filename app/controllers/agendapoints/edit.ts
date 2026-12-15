@@ -1,0 +1,7 @@
+import Controller from '@ember/controller';
+import { tracked } from '@glimmer/tracking';
+
+export default class AgendapointsNewController extends Controller {
+  queryParams = ['useModernSidebar'];
+  @tracked useModernSidebar = false;
+}

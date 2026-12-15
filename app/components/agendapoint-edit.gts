@@ -76,6 +76,20 @@ import DatePopoverContainer from '@lblod/ember-rdfa-editor-lblod-plugins/compone
 import { queryVariables } from '@lblod/say-roadsign-regulation-plugin/plugin/queries/variable';
 import ENV from 'frontend-gelinkt-notuleren/config/environment';
 import type { Variable } from '@lblod/say-roadsign-regulation-plugin/plugin/schemas/variable';
+import Sidebar from '@lblod/ember-rdfa-editor/components/sidebar';
+import { insertTab } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
+import { insertCitation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/citation-plugin/insert-entry';
+import { insertArticle } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/decision-plugin/insert-entry';
+import { insertLmb } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lmb-plugin/insert-entry';
+import { insertLocation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/insert-location-entry';
+import { insertLocationPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/insert-location-placeholder-entry';
+import { insertLpdc } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lpdc-plugin/insert-entry';
+import { insertMandateeTable } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/mandatee-table-plugin/insert-entry';
+import { insertPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/placeholder-utils-plugin/insert-entry';
+import { insertRoadsignRegulation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/roadsign-regulation-plugin/insert-entry';
+import { insertDate } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/date/insert-entry';
+import { insertWorship } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin/insert-entry';
+import type { EditorTab } from '@lblod/ember-rdfa-editor/components/editor-tabs';
 
 interface AgendapointEditSig {
   Args: {
@@ -83,6 +97,7 @@ interface AgendapointEditSig {
     documentContainer: DocumentContainerModel;
     returnToMeeting?: ZittingModel;
     templates: StandardTemplate[];
+    useModernSidebar?: boolean;
   };
 }
 
@@ -404,6 +419,51 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
     });
   };
 
+  get sidebarTabs(): EditorTab[] {
+    return [
+      insertTab({
+        intl: this.intl,
+        enableSearch: true,
+        entries: [
+          {
+            type: 'group',
+            title: 'Structures',
+            actions: [
+              insertArticle({ intl: this.intl }),
+              insertArticle({
+                intl: this.intl,
+                label: 'Insert article freely',
+                options: { insertFreely: true },
+              }),
+            ],
+          },
+          insertCitation({ config: this.config.citation }),
+          insertRoadsignRegulation({ options: this.config.roadsignRegulation }),
+          insertLocation({
+            config: this.config.location,
+            locationTypes: ['place', 'address', 'area'],
+            defaultMunicipality: 'Gent',
+            insertPlaceholder: true,
+          }),
+          insertLocationPlaceholder({
+            intl: this.intl,
+            config: this.config.location,
+            templateMode: true,
+          }),
+          insertDate({ intl: this.intl }),
+          insertWorship({ config: this.config.worship }),
+          insertLmb({ config: this.config.lmb }),
+          insertMandateeTable({
+            intl: this.intl,
+            defaultTag: this.config.mandateeTable.defaultTag,
+          }),
+          insertLpdc({ config: this.config.lpdc }),
+          insertPlaceholder({ intl: this.intl }),
+        ],
+      }),
+    ];
+  }
+
   <template>
     {{#if this.editorDocument}}
       <AppChrome
@@ -549,129 +609,152 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
       {{this.setSchemaAndPlugins}}
     >
       {{#if this.schema}}
-        <RdfaEditorContainer
-          @rdfaEditorInit={{this.handleRdfaEditorInit}}
-          @typeOfWrappingDiv='besluit:BehandelingVanAgendapunt'
-          @editorDocument={{this.editorDocument}}
-          @busy={{this.isBusy}}
-          @busyText={{this.busyText}}
-          @schema={{this.schema}}
-          @nodeViews={{this.nodeViews}}
-          @plugins={{this.plugins}}
-          @shouldEditRdfa={{false}}
-          @contextualActionGroupGetters={{this.contextualActionGroupGetters}}
-        >
-          <:sidebarCollapsible as |container|>
-            <InsertArticleComponent
-              @controller={{container.controller}}
-              @options={{this.config.insertArticle}}
-            />
-            <CitationInsert
-              @controller={{container.controller}}
-              @config={{this.config.citation}}
-            />
-            <DateInsert @controller={{container.controller}} />
-            <RoadsignRegulationCard
-              @controller={{container.controller}}
-              @options={{this.config.roadsignRegulation}}
-            />
-            {{#if (featureFlag 'arImport')}}
-              <ArImporterSidebarWidget
+        {{#if @useModernSidebar}}
+          <RdfaEditorContainer
+            @rdfaEditorInit={{this.handleRdfaEditorInit}}
+            @typeOfWrappingDiv='besluit:BehandelingVanAgendapunt'
+            @editorDocument={{this.editorDocument}}
+            @busy={{this.isBusy}}
+            @busyText={{this.busyText}}
+            @schema={{this.schema}}
+            @nodeViews={{this.nodeViews}}
+            @plugins={{this.plugins}}
+            @shouldEditRdfa={{false}}
+            @contextualActionGroupGetters={{this.contextualActionGroupGetters}}
+          >
+            <:sidebarLeft as |container|>
+              <Sidebar
                 @controller={{container.controller}}
-                @designQuery={{this.arDesignQuery}}
-                @processDocumentHeadlessly={{this.agendapointEditor.processDocumentHeadlessly}}
-                @instructionVariableQuery={{this.instructionVariableQueryWithMow}}
+                @tabs={{this.sidebarTabs}}
+                @useNew={{true}}
               />
-            {{/if}}
-            <StandardTemplateCard
-              @controller={{container.controller}}
-              @templates={{@templates}}
-            />
-            {{#if (featureFlag 'regulatoryStatements')}}
-              <RegulatoryStatementsSidebarInsert
+            </:sidebarLeft>
+          </RdfaEditorContainer>
+        {{else}}
+          <RdfaEditorContainer
+            @rdfaEditorInit={{this.handleRdfaEditorInit}}
+            @typeOfWrappingDiv='besluit:BehandelingVanAgendapunt'
+            @editorDocument={{this.editorDocument}}
+            @busy={{this.isBusy}}
+            @busyText={{this.busyText}}
+            @schema={{this.schema}}
+            @nodeViews={{this.nodeViews}}
+            @plugins={{this.plugins}}
+            @shouldEditRdfa={{false}}
+            @contextualActionGroupGetters={{this.contextualActionGroupGetters}}
+          >
+            <:sidebarCollapsible as |container|>
+              <InsertArticleComponent
                 @controller={{container.controller}}
+                @options={{this.config.insertArticle}}
               />
-            {{/if}}
-            <TemplateCommentInsert @controller={{container.controller}} />
-            <LocationInsert
-              @controller={{container.controller}}
-              @defaultMunicipality={{if
-                (userMay 'set-default-municipality-in-location-insert')
-                (or this.agendapointEditor.defaultMunicipality.naam undefined)
-                undefined
-              }}
-              @config={{this.config.location}}
-              @insertPlaceholder={{true}}
-            />
-            {{#if (userMay 'insert-editor-worship')}}
-              <WorshipInsert
+              <CitationInsert
                 @controller={{container.controller}}
-                @config={{this.config.worship}}
+                @config={{this.config.citation}}
               />
-            {{/if}}
-            <LpdcInsert
-              @controller={{container.controller}}
-              @config={{this.config.lpdc}}
-            />
-            {{#if (featureFlag 'mandateeTableEditor')}}
-              <MandateeTableInsert
+              <DateInsert @controller={{container.controller}} />
+              <RoadsignRegulationCard
                 @controller={{container.controller}}
-                @defaultTag={{this.config.mandateeTable.defaultTag}}
+                @options={{this.config.roadsignRegulation}}
               />
-            {{/if}}
-            {{#if (userMay 'insert-editor-lmb')}}
-              <LmbInsert
+              {{#if (featureFlag 'arImport')}}
+                <ArImporterSidebarWidget
+                  @controller={{container.controller}}
+                  @designQuery={{this.arDesignQuery}}
+                  @processDocumentHeadlessly={{this.agendapointEditor.processDocumentHeadlessly}}
+                  @instructionVariableQuery={{this.instructionVariableQueryWithMow}}
+                />
+              {{/if}}
+              <StandardTemplateCard
+                @controller={{container.controller}}
+                @templates={{@templates}}
+              />
+              {{#if (featureFlag 'regulatoryStatements')}}
+                <RegulatoryStatementsSidebarInsert
+                  @controller={{container.controller}}
+                />
+              {{/if}}
+              <TemplateCommentInsert @controller={{container.controller}} />
+              <LocationInsert
+                @controller={{container.controller}}
+                @defaultMunicipality={{if
+                  (userMay 'set-default-municipality-in-location-insert')
+                  (or this.agendapointEditor.defaultMunicipality.naam undefined)
+                  undefined
+                }}
+                @config={{this.config.location}}
+                @insertPlaceholder={{true}}
+              />
+              {{#if (userMay 'insert-editor-worship')}}
+                <WorshipInsert
+                  @controller={{container.controller}}
+                  @config={{this.config.worship}}
+                />
+              {{/if}}
+              <LpdcInsert
+                @controller={{container.controller}}
+                @config={{this.config.lpdc}}
+              />
+              {{#if (featureFlag 'mandateeTableEditor')}}
+                <MandateeTableInsert
+                  @controller={{container.controller}}
+                  @defaultTag={{this.config.mandateeTable.defaultTag}}
+                />
+              {{/if}}
+              {{#if (userMay 'insert-editor-lmb')}}
+                <LmbInsert
+                  @controller={{container.controller}}
+                  @config={{this.config.lmb}}
+                />
+              {{/if}}
+              {{#if this.activeNode}}
+                <SnippetInsert
+                  @controller={{container.controller}}
+                  @config={{this.config.snippet}}
+                  @node={{this.activeNode}}
+                />
+              {{/if}}
+            </:sidebarCollapsible>
+            <:sidebar as |container|>
+              <StructureControlCard @controller={{container.controller}} />
+              <CitationCard
+                @controller={{container.controller}}
+                @config={{this.config.citation}}
+              />
+              <ImportSnippetCard @controller={{container.controller}} />
+              <DateEdit
+                @controller={{container.controller}}
+                @options={{this.config.date}}
+              />
+              {{#if this.controller}}
+                <DatePopoverContainer
+                  @controller={{this.controller}}
+                  @options={{this.config.date}}
+                />
+              {{/if}}
+              <CodelistEdit
+                @controller={{container.controller}}
+                @options={{this.agendapointEditor.codelistEditOptions}}
+              />
+              <LocationEdit
+                @controller={{container.controller}}
+                @options={{this.agendapointEditor.locationEditOptions}}
+              />
+              <PersonEdit
                 @controller={{container.controller}}
                 @config={{this.config.lmb}}
               />
-            {{/if}}
-            {{#if this.activeNode}}
-              <SnippetInsert
-                @controller={{container.controller}}
-                @config={{this.config.snippet}}
-                @node={{this.activeNode}}
-              />
-            {{/if}}
-          </:sidebarCollapsible>
-          <:sidebar as |container|>
-            <StructureControlCard @controller={{container.controller}} />
-            <CitationCard
-              @controller={{container.controller}}
-              @config={{this.config.citation}}
-            />
-            <ImportSnippetCard @controller={{container.controller}} />
-            <DateEdit
-              @controller={{container.controller}}
-              @options={{this.config.date}}
-            />
-            {{#if this.controller}}
-              <DatePopoverContainer
-                @controller={{this.controller}}
-                @options={{this.config.date}}
-              />
-            {{/if}}
-            <CodelistEdit
-              @controller={{container.controller}}
-              @options={{this.agendapointEditor.codelistEditOptions}}
-            />
-            <LocationEdit
-              @controller={{container.controller}}
-              @options={{this.agendapointEditor.locationEditOptions}}
-            />
-            <PersonEdit
-              @controller={{container.controller}}
-              @config={{this.config.lmb}}
-            />
-            <TemplateCommentEdit @controller={{container.controller}} />
-            {{#if (featureFlag 'mandateeTableEditor')}}
-              <MandateeTableConfigure
-                @controller={{container.controller}}
-                @supportedTags={{this.config.mandateeTable.tags}}
-              />
-            {{/if}}
-            <DocumentValidationCard @controller={{container.controller}} />
-          </:sidebar>
-        </RdfaEditorContainer>
+              <TemplateCommentEdit @controller={{container.controller}} />
+              {{#if (featureFlag 'mandateeTableEditor')}}
+                <MandateeTableConfigure
+                  @controller={{container.controller}}
+                  @supportedTags={{this.config.mandateeTable.tags}}
+                />
+              {{/if}}
+              <DocumentValidationCard @controller={{container.controller}} />
+            </:sidebar>
+          </RdfaEditorContainer>
+        {{/if}}
       {{/if}}
     </div>
     <ConfirmRouteLeave

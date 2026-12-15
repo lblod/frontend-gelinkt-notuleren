@@ -13,6 +13,12 @@ export default class AgendapointsEditRoute extends Route {
   @service declare router: RouterService;
   @service declare standardTemplate: StandardTemplateService;
 
+  queryParams = {
+    useModernSidebar: {
+      refreshModel: false,
+    },
+  };
+
   beforeModel(transition: Transition) {
     if (!this.currentSession.may('edit-agendapoint-content')) {
       const id = transition.to?.parent?.params?.['id'];
