@@ -1,5 +1,11 @@
 # frontend-gelinkt-notuleren
 
+## 5.88.0
+
+### Minor Changes
+
+- [#950](https://github.com/lblod/frontend-gelinkt-notuleren/pull/950) [`f1f0063`](https://github.com/lblod/frontend-gelinkt-notuleren/commit/f1f0063c00cbc1a3d55576fbc6dbefe1ebf84e4c) Thanks [@abeforgit](https://github.com/abeforgit)! - Allow toggling between new and old style measure plugins with an env var
+
 ## 5.87.0
 
 ### Minor Changes
