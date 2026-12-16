@@ -1,5 +1,11 @@
 # frontend-gelinkt-notuleren
 
+## 5.88.1
+
+### Patch Changes
+
+- [`65f5c2a`](https://github.com/lblod/frontend-gelinkt-notuleren/commit/65f5c2a7f8577a6a73b29e4eb07fb6a0560d8c5c) Thanks [@abeforgit](https://github.com/abeforgit)! - bump ar-design plugin to 4.1.1
+
 ## 5.88.0
 
 ### Minor Changes
