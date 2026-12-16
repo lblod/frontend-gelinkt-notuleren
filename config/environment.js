@@ -16,6 +16,7 @@ module.exports = function (environment) {
     nonZonalLocationCodelistUri: '{{NON_ZONAL_LOCATION_CODELIST_URI}}',
     lmbEndpoint: '{{LMB_ENDPOINT}}',
     globalSystemNotification: '{{GLOBAL_SYSTEM_NOTIFICATION}}',
+    measureVersion: '{{MEASURE_VERSION}}',
     EmberENV: {
       FEATURES: {
         // Here you can enable experimental features on an ember canary build
@@ -96,6 +97,7 @@ module.exports = function (environment) {
     ENV.featureFlags['mandatee-table-editor'] = true;
     ENV.featureFlags['inauguration-meeting'] = true;
     ENV.featureFlags['ar-import'] = true;
+    ENV.measureVersion = process.env.MEASURE_VERSION ?? '1';
     ENV.mowRegistryEndpoint =
       process.env.MOW_REGISTRY_SPARQL_ENDPOINT ??
       'https://dev.roadsigns.lblod.info/sparql';
