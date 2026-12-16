@@ -165,6 +165,11 @@ import { getContextualActionGroups as locationActionsGroups } from '@lblod/ember
 import { emptyBlockPlaceholder } from '@lblod/ember-rdfa-editor/plugins/empty-block-placeholder';
 import { getPersonActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/contextual-actions/person';
 import { lmbModalsPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lmb-plugin';
+import {
+  MEASURE_V1,
+  MEASURE_V2,
+} from '@lblod/say-ar-design-plugin/plugin/constants';
+import type { MeasureVersion } from '@lblod/say-ar-design-plugin/plugin/types';
 
 const removeBlankNodes: ModelMigrationGenerator = (attrs) => {
   if (
@@ -188,6 +193,13 @@ const removeBlankNodes: ModelMigrationGenerator = (attrs) => {
 export default class AgendapointEditorService extends Service {
   @service declare intl: IntlService;
   @service declare currentSession: CurrentSessionService;
+
+  get measureVersion(): MeasureVersion {
+    const envVersion = ENV.measureVersion;
+    if (envVersion === MEASURE_V2) {
+      return MEASURE_V2;
+    } else return MEASURE_V1;
+  }
 
   get locationOptions() {
     return {
