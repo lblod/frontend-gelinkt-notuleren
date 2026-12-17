@@ -1,6 +1,6 @@
 import Component from '@glimmer/component';
 import { task } from 'ember-concurrency';
-import { tracked } from '@glimmer/tracking';
+import { cached, tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { service } from '@ember/service';
 import { modifier } from 'ember-modifier';
@@ -68,6 +68,7 @@ import ArImporterSidebarWidget from '@lblod/say-ar-design-plugin/components/side
 import RegulatoryStatementsSidebarInsert from 'frontend-gelinkt-notuleren/components/editor-plugins/regulatory-statements/sidebar-insert';
 import type ZittingModel from 'frontend-gelinkt-notuleren/models/zitting';
 import AgendapointDocumentInformationModal from 'frontend-gelinkt-notuleren/components/agendapoint-document-information-modal';
+import AgendapointDocumentInformationTab from 'frontend-gelinkt-notuleren/components/agendapoint-document-information-tab';
 import type { GetContextualActionGroups } from '@lblod/ember-rdfa-editor/plugins/contextual-actions';
 import type { ArDesignQuery } from '@lblod/say-ar-design-plugin/plugin/types';
 import type ArDesignLoaderService from 'frontend-gelinkt-notuleren/services/ar-design-loader';
@@ -77,19 +78,8 @@ import { queryVariables } from '@lblod/say-roadsign-regulation-plugin/plugin/que
 import ENV from 'frontend-gelinkt-notuleren/config/environment';
 import type { Variable } from '@lblod/say-roadsign-regulation-plugin/plugin/schemas/variable';
 import Sidebar from '@lblod/ember-rdfa-editor/components/sidebar';
-import { insertTab } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
-import { insertCitation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/citation-plugin/insert-entry';
-import { insertArticle } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/decision-plugin/insert-entry';
-import { insertLmb } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lmb-plugin/insert-entry';
-import { insertLocation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/insert-location-entry';
-import { insertLocationPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/insert-location-placeholder-entry';
-import { insertLpdc } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lpdc-plugin/insert-entry';
-import { insertMandateeTable } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/mandatee-table-plugin/insert-entry';
-import { insertPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/placeholder-utils-plugin/insert-entry';
-import { insertRoadsignRegulation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/roadsign-regulation-plugin/insert-entry';
-import { insertDate } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/date/insert-entry';
-import { insertWorship } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin/insert-entry';
-import type { EditorTab } from '@lblod/ember-rdfa-editor/components/editor-tabs';
+import type CurrentSessionService from 'frontend-gelinkt-notuleren/services/current-session';
+import type { TOC } from '@ember/component/template-only';
 
 interface AgendapointEditSig {
   Args: {
@@ -109,6 +99,7 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
   @service('editor/agendapoint')
   declare agendapointEditor: AgendapointEditorService;
   @service declare arDesignLoader: ArDesignLoaderService;
+  @service declare currentSession: CurrentSessionService;
 
   @tracked hasDocumentValidationErrors = false;
   @tracked displayDeleteModal = false;
@@ -419,50 +410,29 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
     });
   };
 
-  get sidebarTabs(): EditorTab[] {
-    return [
-      insertTab({
-        intl: this.intl,
-        enableSearch: true,
-        entries: [
-          {
-            type: 'group',
-            title: 'Structures',
-            actions: [
-              insertArticle({ intl: this.intl }),
-              insertArticle({
-                intl: this.intl,
-                label: 'Insert article freely',
-                options: { insertFreely: true },
-              }),
-            ],
-          },
-          insertCitation({ config: this.config.citation }),
-          insertRoadsignRegulation({ options: this.config.roadsignRegulation }),
-          insertLocation({
-            config: this.config.location,
-            locationTypes: ['place', 'address', 'area'],
-            defaultMunicipality: 'Gent',
-            insertPlaceholder: true,
-          }),
-          insertLocationPlaceholder({
-            intl: this.intl,
-            config: this.config.location,
-            templateMode: true,
-          }),
-          insertDate({ intl: this.intl }),
-          insertWorship({ config: this.config.worship }),
-          insertLmb({ config: this.config.lmb }),
-          insertMandateeTable({
-            intl: this.intl,
-            defaultTag: this.config.mandateeTable.defaultTag,
-          }),
-          insertLpdc({ config: this.config.lpdc }),
-          insertPlaceholder({ intl: this.intl }),
-        ],
-      }),
-    ];
+  @cached
+  get sidebarTabs() {
+    return [this.documentInformationTab()];
   }
+
+  documentInformationTab = () => {
+    if (!this.editorDocument) return null;
+    const config = this.config;
+    const editorDocument = this.editorDocument;
+    return {
+      title: 'DocumentInformatie',
+      icon: 'tag',
+      panelContent: <template>
+        <AgendapointDocumentInformationTab
+          @controller={{@controller}}
+          @besluitTargetGroupOptions={{config.besluitTargetGroup}}
+          @besluitTypeOptions={{config.besluitType}}
+          @besluitTopicOptions={{config.besluitTopic}}
+          @editorDocument={{editorDocument}}
+        />
+      </template> satisfies TOC<{ Args: { controller: SayController } }>,
+    };
+  };
 
   <template>
     {{#if this.editorDocument}}
