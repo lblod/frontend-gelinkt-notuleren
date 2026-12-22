@@ -150,6 +150,20 @@ import {
   insertTitleAtCursor,
 } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/document-validation-plugin/common-fixes';
 import { documentValidationPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/document-validation-plugin';
+import { documentValidationTab } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/document-validation-plugin/tab';
+import { insertTab } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
+import { insertCitation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/citation-plugin/insert-entry';
+import { insertArticle } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/decision-plugin/insert-entry';
+import { insertLmb } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lmb-plugin/insert-entry';
+import { insertLocation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/insert-location-entry';
+import { insertLocationPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/insert-location-placeholder-entry';
+import { insertLpdc } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lpdc-plugin/insert-entry';
+import { insertMandateeTable } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/mandatee-table-plugin/insert-entry';
+import { insertPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/placeholder-utils-plugin/insert-entry';
+import { insertRoadsignRegulation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/roadsign-regulation-plugin/insert-entry';
+import { insertDate } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/date/insert-entry';
+import { insertWorship } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin/insert-entry';
+import { attachmentsTab } from '../../components/editor-plugins/attachments/tab';
 import { decisionShape } from 'frontend-gelinkt-notuleren/utils/decision-shape';
 import {
   isResourceAttrs,
@@ -160,6 +174,7 @@ import { slashCommandsPlugin } from '@lblod/ember-rdfa-editor/plugins/slash-comm
 import { getPlaceDescriptionActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/contextual-actions/place-description';
 import { getCodelistActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/contextual-actions/codelist';
 import type { GetContextualActionGroups } from '@lblod/ember-rdfa-editor/plugins/contextual-actions';
+import type { EditorTab } from '@lblod/ember-rdfa-editor/components/editor-tabs';
 import { locationModalsPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin';
 import { getContextualActionGroups as locationActionsGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/contextual-actions';
 import { emptyBlockPlaceholder } from '@lblod/ember-rdfa-editor/plugins/empty-block-placeholder';
@@ -430,6 +445,56 @@ export default class AgendapointEditorService extends Service {
     return {
       endpoint: ENV['fallbackCodelistEndpoint'],
     };
+  }
+
+  get editorTabs(): EditorTab[] {
+    return [
+      insertTab({
+        intl: this.intl,
+        enableSearch: true,
+        entries: [
+          {
+            type: 'group',
+            title: 'Structures',
+            actions: [
+              insertArticle({ intl: this.intl }),
+              insertArticle({
+                intl: this.intl,
+                label: 'Insert article freely',
+                options: { insertFreely: true },
+              }),
+            ],
+          },
+          insertCitation({ config: this.config.citation }),
+          insertRoadsignRegulation({ options: this.config.roadsignRegulation }),
+          insertLocation({
+            config: this.config.location,
+            locationTypes: ['place', 'address', 'area'],
+            defaultMunicipality: this.defaultMunicipality.naam,
+            insertPlaceholder: true,
+          }),
+          insertLocationPlaceholder({
+            intl: this.intl,
+            config: this.config.location,
+            templateMode: true,
+          }),
+          insertDate({ intl: this.intl }),
+          insertWorship({ config: this.config.worship }),
+          insertLmb({ config: this.config.lmb }),
+          insertMandateeTable({
+            intl: this.intl,
+            defaultTag: this.config.mandateeTable.defaultTag,
+          }),
+          insertLpdc({ config: this.config.lpdc }),
+          insertPlaceholder({ intl: this.intl }),
+        ],
+      }),
+      documentValidationTab({
+        config: this.config.documentValidation,
+        intl: this.intl,
+      }),
+      attachmentsTab({ intl: this.intl }),
+    ];
   }
 
   get locationEditOptions() {

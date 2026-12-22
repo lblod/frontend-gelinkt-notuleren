@@ -550,6 +550,7 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
     >
       {{#if this.schema}}
         <RdfaEditorContainer
+          @editorTabs={{this.agendapointEditor.editorTabs}}
           @rdfaEditorInit={{this.handleRdfaEditorInit}}
           @typeOfWrappingDiv='besluit:BehandelingVanAgendapunt'
           @editorDocument={{this.editorDocument}}

@@ -61,6 +61,8 @@ attachments:
   regulatory: regulatory
   no-decisions-found: No decisions found
   decision-required: Only attachments linked to a decision are included in the publication.
+attachments-plugin:
+  tab-title: Attachments
 
 behandeling-list:
   public-past: Content was published

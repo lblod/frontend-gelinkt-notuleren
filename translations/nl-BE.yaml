@@ -61,6 +61,8 @@ attachments:
   regulatory: regelgevend
   no-decisions-found: Geen besluiten gevonden
   decision-required: Enkel bijlagen bij een besluit worden opgenomen in de publicatie.
+attachments-plugin:
+  tab-title: Bijlagen
 
 behandeling-list:
   public-past: Inhoud werd gepubliceerd

@@ -1,0 +1,15 @@
+import { AttachmentIcon } from '@appuniversum/ember-appuniversum/components/icons/attachment';
+import type { TOC } from '@ember/component/template-only';
+import type SayController from '@lblod/ember-rdfa-editor/core/say-controller';
+import type { EditorTab } from '@lblod/ember-rdfa-editor/components/editor-tabs';
+import type IntlService from 'ember-intl/services/intl';
+import AttachmentsTabUI from './tab-ui';
+
+export const attachmentsTab = ({ intl }: { intl: IntlService }): EditorTab => ({
+  id: 'attachments',
+  title: intl.t('attachments-plugin.tab-title'),
+  icon: AttachmentIcon,
+  panelContent: <template>
+    <AttachmentsTabUI @controller={{@controller}} />
+  </template> satisfies TOC<{ Args: { controller: SayController } }>,
+});
