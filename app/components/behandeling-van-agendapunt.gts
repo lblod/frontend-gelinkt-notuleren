@@ -369,7 +369,7 @@ export default class BehandelingVanAgendapuntComponent extends Component<Signatu
                   </AuLabel>
                 {{/let}}
                 {{#if this.toggleOpenbaar.isRunning}}
-                  <AuLoader @padding='small' @hideMessage={{true}}>{{t
+                  <AuLoader @hideMessage={{true}}>{{t
                       'application.loading'
                     }}</AuLoader>
                 {{/if}}

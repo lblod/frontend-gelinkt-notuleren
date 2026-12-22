@@ -8,9 +8,9 @@ catalog:
   '@eslint/js': ^9.39.4
   '@faker-js/faker': ^10.4.0
   '@floating-ui/dom': ^1.7.6
-  '@lblod/ember-rdfa-editor-lblod-plugins': 39.4.0
+  '@lblod/ember-rdfa-editor-lblod-plugins': 39.6.0-dev.a50a520f892253d4f1cf24d7cd9f36a0ff4d10f5
   '@glint/template': ^1.9.0
-  '@lblod/ember-rdfa-editor': 13.21.0
+  '@lblod/ember-rdfa-editor': 13.21.0-dev.0a158ef03e82eb20c9d6b50111b2a159b9a134f3
   '@lblod/say-ar-design-plugin': 4.1.1
   '@lblod/say-roadsign-regulation-plugin': 3.3.0
   '@nullvoxpopuli/ember-composable-helpers': ^5.3.2
@@ -21,7 +21,7 @@ catalog:
   ember-basic-dropdown: 8.11.1
   ember-changeset: ^4.2.0
   ember-cli-babel: ^8.3.2
-  ember-concurrency: ^4.0.6
+  ember-concurrency: ^5.3.1
   ember-data-resources: ^5.3.2
   ember-intl: ^7.5.0
   ember-modifier: ^4.3.0

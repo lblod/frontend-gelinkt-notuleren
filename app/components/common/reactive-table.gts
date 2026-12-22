@@ -5,9 +5,7 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 // eslint-disable-next-line ember/no-at-ember-render-modifiers
 import didInsert from '@ember/render-modifiers/modifiers/did-insert';
-// @ts-expect-error AuDataTable is not converted to typescript/gts yet
 import AuDataTable from '@appuniversum/ember-appuniversum/components/au-data-table';
-// @ts-expect-error AuDataTable is not converted to typescript/gts yet
 import AuDataTableThSortable from '@appuniversum/ember-appuniversum/components/au-data-table/th-sortable';
 import { hash } from '@ember/helper';
 import type { ComponentLike } from '@glint/template';

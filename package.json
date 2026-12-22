@@ -33,7 +33,7 @@
     "release": "release-it"
   },
   "devDependencies": {
-    "@appuniversum/ember-appuniversum": "^3.19.0",
+    "@appuniversum/ember-appuniversum": "~4.6.1",
     "@babel/core": "catalog:",
     "@babel/eslint-parser": "catalog:",
     "@babel/plugin-proposal-decorators": "catalog:",

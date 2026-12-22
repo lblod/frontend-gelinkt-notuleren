@@ -969,7 +969,6 @@ class MeetingNavigationCard extends Component<MeetingNavigationCardSignature> {
       @openSection={{this.onCardToggle}}
       @manualControl={{true}}
       @size='small'
-      @disableAuContent={{true}}
       as |C|
     >
       <C.header>
