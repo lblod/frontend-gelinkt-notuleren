@@ -57,6 +57,8 @@ catalog:
 overrides:
   '@ember/test-waiters': ^3.1.0
   '@lblod/ember-rdfa-editor': 'catalog:'
+  prosemirror-transform: ^1.13.0
+  prosemirror-view: ^1.44.4
   ember-auto-import: ^2.13.1
   ember-composability-tools>@ember/render-modifiers: ^3.0.0
   ember-focus-trap: ^2.0.0

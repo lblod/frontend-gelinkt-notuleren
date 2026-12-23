@@ -163,7 +163,6 @@ import { insertPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/plugin
 import { insertRoadsignRegulation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/roadsign-regulation-plugin/insert-entry';
 import { insertDate } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/date/insert-entry';
 import { insertWorship } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin/insert-entry';
-import { attachmentsTab } from '../../components/editor-plugins/attachments/tab';
 import { decisionShape } from 'frontend-gelinkt-notuleren/utils/decision-shape';
 import {
   isResourceAttrs,
@@ -493,7 +492,6 @@ export default class AgendapointEditorService extends Service {
         config: this.config.documentValidation,
         intl: this.intl,
       }),
-      attachmentsTab({ intl: this.intl }),
     ];
   }
 

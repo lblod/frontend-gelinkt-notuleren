@@ -410,7 +410,7 @@ export default class RdfaEditorContainerComponent extends Component<Sig> {
               />
             {{/if}}
           </:default>
-          <:sidebarRight as |container|>
+          <:sidebarLeft as |container|>
             {{#if @editorTabs}}
               <Sidebar
                 @useNew={{true}}
@@ -468,7 +468,7 @@ export default class RdfaEditorContainerComponent extends Component<Sig> {
                 {{/if}}
               </Sidebar>
             {{/if}}
-          </:sidebarRight>
+          </:sidebarLeft>
         </EditorContainer>
       {{/if}}
     </AuBodyContainer>

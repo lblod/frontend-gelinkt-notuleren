@@ -63,6 +63,7 @@ import DownloadDocument from 'frontend-gelinkt-notuleren/components/download-doc
 import { DRAFT_STATUS_ID } from 'frontend-gelinkt-notuleren/utils/constants';
 import type DocumentContainerModel from 'frontend-gelinkt-notuleren/models/document-container';
 import RdfaEditorContainer from 'frontend-gelinkt-notuleren/components/rdfa-editor-container';
+import { attachmentsTab } from 'frontend-gelinkt-notuleren/components/editor-plugins/attachments/tab';
 import ConfirmRouteLeave from 'frontend-gelinkt-notuleren/components/confirm-route-leave';
 import WrappedArDesignSidebar from '@lblod/say-ar-design-plugin/components/wrapped-ar-design-sidebar';
 import RegulatoryStatementsSidebarInsert from 'frontend-gelinkt-notuleren/components/editor-plugins/regulatory-statements/sidebar-insert';
@@ -127,6 +128,24 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
 
   get documentContainer() {
     return this.args.documentContainer;
+  }
+
+  get decisions() {
+    if (!this.editorDocument) {
+      return [];
+    }
+    return this.documentService.getDecisions(this.editorDocument);
+  }
+
+  get editorTabs() {
+    return [
+      ...this.agendapointEditor.editorTabs,
+      attachmentsTab({
+        intl: this.intl,
+        documentContainer: this.documentContainer,
+        decisions: this.decisions,
+      }),
+    ];
   }
 
   get activeNode() {
@@ -550,7 +569,7 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
     >
       {{#if this.schema}}
         <RdfaEditorContainer
-          @editorTabs={{this.agendapointEditor.editorTabs}}
+          @editorTabs={{this.editorTabs}}
           @rdfaEditorInit={{this.handleRdfaEditorInit}}
           @typeOfWrappingDiv='besluit:BehandelingVanAgendapunt'
           @editorDocument={{this.editorDocument}}
