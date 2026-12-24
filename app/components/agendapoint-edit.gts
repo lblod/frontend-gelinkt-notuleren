@@ -80,6 +80,12 @@ import type { Variable } from '@lblod/say-roadsign-regulation-plugin/plugin/sche
 import Sidebar from '@lblod/ember-rdfa-editor/components/sidebar';
 import type CurrentSessionService from 'frontend-gelinkt-notuleren/services/current-session';
 import type { TOC } from '@ember/component/template-only';
+import type DecisionService from 'frontend-gelinkt-notuleren/services/decision';
+import {
+  checkBesluitTypeInstance,
+  isValidTypeChoice,
+} from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/besluit-type-plugin/utils/besluit-type-instances';
+import DocumentInformationModal from '@lblod/ember-rdfa-editor-lblod-plugins/components/document-information-plugin/document-information-modal';
 
 interface AgendapointEditSig {
   Args: {
@@ -100,6 +106,7 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
   declare agendapointEditor: AgendapointEditorService;
   @service declare arDesignLoader: ArDesignLoaderService;
   @service declare currentSession: CurrentSessionService;
+  @service declare decision: DecisionService;
 
   @tracked hasDocumentValidationErrors = false;
   @tracked displayDeleteModal = false;
@@ -114,6 +121,7 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
   @tracked plugins?: ProsePlugin[];
   @tracked contextualActionGroupGetters?: GetContextualActionGroups;
   @tracked editorSetup = false;
+  @tracked displayDecisionTypeModal = false;
 
   get config() {
     return this.agendapointEditor.config;
@@ -281,7 +289,15 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
   });
 
   saveTask = task(async () => {
-    if (!this.controller || !this.editorDocument) {
+    if (!this.controller || !this.editorDocument) return;
+
+    const typeInstance = checkBesluitTypeInstance(
+      this.controller.mainEditorState,
+      this.decision.decisionTypes ?? [],
+    );
+
+    if (!typeInstance || !isValidTypeChoice(typeInstance)) {
+      this.openDecisionTypeModal();
       return;
     }
 
@@ -317,6 +333,7 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
       }
     }
     await this.validateDocument();
+    this.closeDecisiontTypeModal();
   });
 
   confirmMultipleEdit = task(async () => {
@@ -392,8 +409,17 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
     this.displayDocumentInformationModal = false;
   };
 
+  openDecisionTypeModal = () => {
+    this.displayDecisionTypeModal = true;
+  };
+
+  closeDecisiontTypeModal = () => {
+    this.displayDecisionTypeModal = false;
+  };
+
   onDocumentInformationModalSave = async () => {
     this.closeDocumentInformationModal();
+    this.closeDecisiontTypeModal();
     await this.saveTask.perform();
   };
 
@@ -524,6 +550,21 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
             @onSave={{this.onDocumentInformationModalSave}}
             @onCancel={{this.closeDocumentInformationModal}}
           />
+        {{/if}}
+      {{/if}}
+    {{/if}}
+    {{#if this.displayDecisionTypeModal}}
+      {{#if this.controller}}
+        {{#if this.editorDocument}}
+          <DocumentInformationModal
+            @controller={{this.controller}}
+            @besluitTypeOptions={{this.config.besluitType}}
+            @onSave={{perform this.saveTask}}
+            @onCancel={{this.closeDecisiontTypeModal}}
+            as |DIM|
+          >
+            <DIM.BesluitType />
+          </DocumentInformationModal>
         {{/if}}
       {{/if}}
     {{/if}}
