@@ -18,6 +18,9 @@ agendapoint:
   making-copy: Making copy...
   copy-parts-link: Copy decision parts
   no-title: no title
+  insert-tab:
+    structures: Structures
+    insert-article-freely: Insert article freely
 
 administrative-body-select:
   period: 'period'

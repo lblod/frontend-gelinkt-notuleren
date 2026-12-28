@@ -454,12 +454,14 @@ export default class AgendapointEditorService extends Service {
         entries: [
           {
             type: 'group',
-            title: 'Structures',
+            title: this.intl.t('agendapoint.insert-tab.structures'),
             actions: [
               insertArticle({ intl: this.intl }),
               insertArticle({
                 intl: this.intl,
-                label: 'Insert article freely',
+                label: this.intl.t(
+                  'agendapoint.insert-tab.insert-article-freely',
+                ),
                 options: { insertFreely: true },
               }),
             ],

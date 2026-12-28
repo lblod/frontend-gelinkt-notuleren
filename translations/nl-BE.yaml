@@ -18,6 +18,9 @@ agendapoint:
   making-copy: Kopie aan het maken
   copy-parts-link: Kopieer besluit en onderdelen
   no-title: geen titel
+  insert-tab:
+    structures: Structuren
+    insert-article-freely: Artikel vrij invoegen
 
 administrative-body-select:
   period: 'periode'

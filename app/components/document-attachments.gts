@@ -72,7 +72,7 @@ export default class DocumentAttachmentsComponent extends Component<DocumentAtta
     });
   });
 
-  uploadedAttachement = task(async (fileId: number) => {
+  uploadedAttachment = task(async (fileId: number) => {
     const file = await this.store.findRecord<FileModel>('file', fileId);
     const documentContainer = this.args.documentContainer;
     const newAttachment = this.store.createRecord<AttachmentModel>(
@@ -116,7 +116,7 @@ export default class DocumentAttachmentsComponent extends Component<DocumentAtta
         @title={{t 'attachments.attach'}}
         @helpTextDragDrop={{t 'attachments.drag'}}
         @endPoint='/files'
-        @onFinishUpload={{perform this.uploadedAttachement}}
+        @onFinishUpload={{perform this.uploadedAttachment}}
         @maxFileSizeMB={{1024}}
         @multiple={{true}}
       />
