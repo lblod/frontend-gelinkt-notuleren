@@ -384,6 +384,15 @@ body {
   min-width: 150px;
 }
 
+.au-c-attachments {
+  border-bottom: 0.1rem solid $au-gray-300;
+}
+
+.au-c-attachment {
+  padding: $au-unit-small 0;
+  border-top: 0.1rem solid $au-gray-300;
+}
+
 // Fix data table search
 .au-c-data-table .data-table-search input {
   @extend .au-c-input;
