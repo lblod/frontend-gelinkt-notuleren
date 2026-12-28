@@ -28,7 +28,6 @@ import ParticipationList from './participation-list';
 import AuButton from '@appuniversum/ember-appuniversum/components/au-button';
 import { and, not, or } from 'ember-truth-helpers';
 import AuLink from '@appuniversum/ember-appuniversum/components/au-link';
-import { hash } from '@ember/helper';
 import type FunctionarisModel from 'frontend-gelinkt-notuleren/models/functionaris';
 import type MandatarisModel from 'frontend-gelinkt-notuleren/models/mandataris';
 import StemmingModel from 'frontend-gelinkt-notuleren/models/stemming';
@@ -511,22 +510,9 @@ export default class BehandelingVanAgendapuntComponent extends Component<Signatu
       <:body>
 
         {{#if this.attachments}}
-          {{#if this.editable}}
-            <AuPill
-              @route='agendapoints.attachments'
-              @model={{@behandeling.documentContainer.id}}
-              @query={{hash returnToMeeting=@meeting.id}}
-              @skin='link'
-              @icon='attachment'
-              @iconAlignment='left'
-            >
-              {{this.attachments.length}}
-            </AuPill>
-          {{else}}
-            <AuPill @skin='border' @icon='attachment' @iconAlignment='left'>
-              {{this.attachments.length}}
-            </AuPill>
-          {{/if}}
+          <AuPill @skin='border' @icon='attachment' @iconAlignment='left'>
+            {{this.attachments.length}}
+          </AuPill>
         {{/if}}
         <div class='au-o-box au-o-box--small au-c-editor-preview say-content'>
           {{! @glint-expect-error properly await this }}

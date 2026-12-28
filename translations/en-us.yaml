@@ -50,13 +50,9 @@ app-chrome:
   changes-not-saved: Changes not saved
 
 attachments:
-  attachments: Attachments
   return: Document
   attach: Attach a file
   drag: Drag a file here to attach it
-  filename: Filename
-  filesize: Filesize
-  download: Download
   delete: Delete
   type: Type
   decision: Decision

@@ -12,7 +12,6 @@ export default class MeetingsEditController extends Controller {
 
   hiddenRoutes = [
     'meetings.edit.agendapoint',
-    'meetings.edit.agendapoint.attachments',
     'meetings.edit.agendapoint.copy',
     'meetings.edit.agendapoint.edit',
     // the create new modal looks odd without a background

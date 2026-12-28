@@ -28,7 +28,6 @@ export const roles = [
       'view-agendapoint-status',
       'view-agendapoint-linked-meeting',
       'edit-agendapoint-content',
-      'edit-agendapoint-attachments',
       'edit-agendapoint-revisions',
       'create-regulatory-statements',
       'edit-regulatory-statement-content',
@@ -61,7 +60,6 @@ export const roles = [
     permissions: [
       'create-agendapoints',
       'edit-agendapoint-content',
-      'edit-agendapoint-attachments',
       'edit-agendapoint-revisions',
       'create-regulatory-statements',
       'view-regulatory-statement-content',
