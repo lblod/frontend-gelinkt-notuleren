@@ -151,7 +151,8 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
     return this.documentService.getDecisions(this.editorDocument);
   }
 
-  get editorTabs() {
+  get editorTabs(): EditorTab[] {
+    const documentInformation = this.documentInformationTab();
     return [
       ...this.agendapointEditor.editorTabs,
       attachmentsTab({
@@ -159,8 +160,8 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
         documentContainer: this.documentContainer,
         decisions: this.decisions,
       }),
-      this.documentInformationTab(),
-    ].filter((tab) => tab) as EditorTab[];
+      ...(documentInformation ? [documentInformation] : []),
+    ];
   }
 
   get activeNode() {
@@ -456,7 +457,7 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
     });
   };
 
-  documentInformationTab = () => {
+  documentInformationTab = (): EditorTab | null => {
     if (!this.editorDocument) return null;
     const config = this.config;
     const editorDocument = this.editorDocument;
@@ -636,34 +637,21 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
       {{this.setSchemaAndPlugins}}
     >
       {{#if this.schema}}
-        {{#if @useModernSidebar}}
-          <RdfaEditorContainer
-            @editorTabs={{this.editorTabs}}
-            @rdfaEditorInit={{this.handleRdfaEditorInit}}
-            @typeOfWrappingDiv='besluit:BehandelingVanAgendapunt'
-            @editorDocument={{this.editorDocument}}
-            @busy={{this.isBusy}}
-            @busyText={{this.busyText}}
-            @schema={{this.schema}}
-            @nodeViews={{this.nodeViews}}
-            @plugins={{this.plugins}}
-            @shouldEditRdfa={{false}}
-            @contextualActionGroupGetters={{this.contextualActionGroupGetters}}
-          />
-        {{else}}
-          <RdfaEditorContainer
-            @rdfaEditorInit={{this.handleRdfaEditorInit}}
-            @typeOfWrappingDiv='besluit:BehandelingVanAgendapunt'
-            @editorDocument={{this.editorDocument}}
-            @busy={{this.isBusy}}
-            @busyText={{this.busyText}}
-            @schema={{this.schema}}
-            @nodeViews={{this.nodeViews}}
-            @plugins={{this.plugins}}
-            @shouldEditRdfa={{false}}
-            @contextualActionGroupGetters={{this.contextualActionGroupGetters}}
-          >
-            <:sidebarCollapsible as |container|>
+        <RdfaEditorContainer
+          @editorTabs={{if @useModernSidebar this.editorTabs}}
+          @rdfaEditorInit={{this.handleRdfaEditorInit}}
+          @typeOfWrappingDiv='besluit:BehandelingVanAgendapunt'
+          @editorDocument={{this.editorDocument}}
+          @busy={{this.isBusy}}
+          @busyText={{this.busyText}}
+          @schema={{this.schema}}
+          @nodeViews={{this.nodeViews}}
+          @plugins={{this.plugins}}
+          @shouldEditRdfa={{false}}
+          @contextualActionGroupGetters={{this.contextualActionGroupGetters}}
+        >
+          <:sidebarCollapsible as |container|>
+            {{#unless @useModernSidebar}}
               <InsertArticleComponent
                 @controller={{container.controller}}
                 @options={{this.config.insertArticle}}
@@ -736,8 +724,10 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
                   @node={{this.activeNode}}
                 />
               {{/if}}
-            </:sidebarCollapsible>
-            <:sidebar as |container|>
+            {{/unless}}
+          </:sidebarCollapsible>
+          <:sidebar as |container|>
+            {{#unless @useModernSidebar}}
               <StructureControlCard @controller={{container.controller}} />
               <CitationCard
                 @controller={{container.controller}}
@@ -774,9 +764,9 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
                 />
               {{/if}}
               <DocumentValidationCard @controller={{container.controller}} />
-            </:sidebar>
-          </RdfaEditorContainer>
-        {{/if}}
+            {{/unless}}
+          </:sidebar>
+        </RdfaEditorContainer>
       {{/if}}
     </div>
     <ConfirmRouteLeave

@@ -156,13 +156,14 @@ import { insertCitation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/c
 import { insertArticle } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/decision-plugin/insert-entry';
 import { insertLmb } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lmb-plugin/insert-entry';
 import { insertLocation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/insert-location-entry';
-import { insertLocationPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/insert-location-placeholder-entry';
 import { insertLpdc } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lpdc-plugin/insert-entry';
 import { insertMandateeTable } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/mandatee-table-plugin/insert-entry';
-import { insertPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/placeholder-utils-plugin/insert-entry';
 import { insertRoadsignRegulation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/roadsign-regulation-plugin/insert-entry';
 import { insertDate } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/date/insert-entry';
 import { insertWorship } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin/insert-entry';
+import { insertSnippetRdfa } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/snippet-plugin/insert-snippet-rdfa-entry';
+import { insertTemplateComment } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/template-comments-plugin/insert-entry';
+import type Features from 'ember-feature-flags';
 import { decisionShape } from 'frontend-gelinkt-notuleren/utils/decision-shape';
 import {
   isResourceAttrs,
@@ -207,6 +208,7 @@ const removeBlankNodes: ModelMigrationGenerator = (attrs) => {
 export default class AgendapointEditorService extends Service {
   @service declare intl: IntlService;
   @service declare currentSession: CurrentSessionService;
+  @service declare features: Features;
 
   get measureVersion(): MeasureVersion {
     const envVersion = ENV.measureVersion;
@@ -447,48 +449,51 @@ export default class AgendapointEditorService extends Service {
   }
 
   get editorTabs(): EditorTab[] {
+    const entries = [
+      {
+        type: 'group' as const,
+        title: this.intl.t('agendapoint.insert-tab.structures'),
+        actions: [
+          insertArticle({ intl: this.intl }),
+          insertArticle({
+            intl: this.intl,
+            label: this.intl.t('agendapoint.insert-tab.insert-article-freely'),
+            options: { insertFreely: true },
+          }),
+        ],
+      },
+      insertCitation({ config: this.config.citation }),
+      insertRoadsignRegulation({ options: this.config.roadsignRegulation }),
+      insertTemplateComment({ intl: this.intl }),
+      insertLocation({
+        config: this.config.location,
+        locationTypes: ['place', 'address', 'area'],
+        defaultMunicipality: this.defaultMunicipality.naam,
+        insertPlaceholder: true,
+      }),
+      insertDate({ intl: this.intl }),
+      insertLpdc({ config: this.config.lpdc }),
+      insertSnippetRdfa({ config: this.config.snippet }),
+    ];
+    if (this.features.isEnabled('mandateeTableEditor')) {
+      entries.push(
+        insertMandateeTable({
+          intl: this.intl,
+          defaultTag: this.config.mandateeTable.defaultTag,
+        }),
+      );
+    }
+    if (this.currentSession.may('insert-editor-worship')) {
+      entries.push(insertWorship({ config: this.config.worship }));
+    }
+    if (this.currentSession.may('insert-editor-lmb')) {
+      entries.push(insertLmb({ config: this.config.lmb }));
+    }
     return [
       insertTab({
         intl: this.intl,
         enableSearch: true,
-        entries: [
-          {
-            type: 'group',
-            title: this.intl.t('agendapoint.insert-tab.structures'),
-            actions: [
-              insertArticle({ intl: this.intl }),
-              insertArticle({
-                intl: this.intl,
-                label: this.intl.t(
-                  'agendapoint.insert-tab.insert-article-freely',
-                ),
-                options: { insertFreely: true },
-              }),
-            ],
-          },
-          insertCitation({ config: this.config.citation }),
-          insertRoadsignRegulation({ options: this.config.roadsignRegulation }),
-          insertLocation({
-            config: this.config.location,
-            locationTypes: ['place', 'address', 'area'],
-            defaultMunicipality: this.defaultMunicipality.naam,
-            insertPlaceholder: true,
-          }),
-          insertLocationPlaceholder({
-            intl: this.intl,
-            config: this.config.location,
-            templateMode: true,
-          }),
-          insertDate({ intl: this.intl }),
-          insertWorship({ config: this.config.worship }),
-          insertLmb({ config: this.config.lmb }),
-          insertMandateeTable({
-            intl: this.intl,
-            defaultTag: this.config.mandateeTable.defaultTag,
-          }),
-          insertLpdc({ config: this.config.lpdc }),
-          insertPlaceholder({ intl: this.intl }),
-        ],
+        entries,
       }),
       documentValidationTab({
         config: this.config.documentValidation,

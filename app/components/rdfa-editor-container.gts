@@ -238,7 +238,11 @@ export default class RdfaEditorContainerComponent extends Component<Sig> {
   }
 
   get editorTabs() {
-    return [...(this.args.editorTabs ?? []), this.devToolsTab];
+    const tabs = [...(this.args.editorTabs ?? [])];
+    if (this.args.shouldEditRdfa) {
+      tabs.push(this.devToolsTab);
+    }
+    return tabs;
   }
 
   get devToolsTab() {

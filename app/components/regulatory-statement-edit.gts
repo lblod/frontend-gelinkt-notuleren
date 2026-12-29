@@ -188,6 +188,7 @@ import { getContextualActionGroups as locationActionsGroups } from '@lblod/ember
 import { getCodelistActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/contextual-actions/codelist';
 import { getPersonActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/contextual-actions/person';
 import { lmbModalsPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lmb-plugin';
+import userMay from 'frontend-gelinkt-notuleren/helpers/user-may';
 
 interface RegulatoryStatementEditSig {
   Args: {
@@ -730,21 +731,19 @@ export default class RegulatoryStatementEdit extends Component<RegulatoryStateme
             <LocationInsert
               @controller={{container.controller}}
               @defaultMunicipality={{if
-                (this.currentSession.may
-                  'set-default-municipality-in-location-insert'
-                )
+                (userMay 'set-default-municipality-in-location-insert')
                 this.defaultMunicipality?.naam
               }}
               @config={{this.config.location}}
               @insertPlaceholder={{true}}
             />
-            {{#if (this.currentSession.may 'insert-editor-worship')}}
+            {{#if (userMay 'insert-editor-worship')}}
               <WorshipInsert
                 @controller={{container.controller}}
                 @config={{this.config.worship}}
               />
             {{/if}}
-            {{#if (this.currentSession.may 'insert-editor-lmb')}}
+            {{#if (userMay 'insert-editor-lmb')}}
               <LmbInsert
                 @controller={{container.controller}}
                 @config={{this.config.lmb}}

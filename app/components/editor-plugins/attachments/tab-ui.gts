@@ -97,8 +97,8 @@ export default class AttachmentsTabUI extends Component<AttachmentsTabUISignatur
 
   deleteAttachment = task(async (attachment: AttachmentModel) => {
     const file = await attachment.file;
-    void file?.destroyRecord();
     await attachment.destroyRecord();
+    await file?.destroyRecord();
   });
 
   getSelectedDecision = (attachment: AttachmentModel) =>
