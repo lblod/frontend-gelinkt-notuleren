@@ -17,6 +17,7 @@ type Sig = {
     documentContainer: DocumentContainerModel;
     editorDocument?: EditorDocumentModel;
     meeting?: ZittingModel;
+    useModernSidebar?: boolean;
   };
 };
 
@@ -88,17 +89,19 @@ export default class AgendapointMenuComponent extends Component<Sig> {
         >
           {{t 'attachments.return'}}
         </AuLink>
-        <AuLink
-          @route='{{this.backRouteName}}.attachments'
-          class='au-u-margin-bottom-none'
-          @skin='button-secondary'
-          @icon='attachment'
-          @iconAlignment='left'
-          @model={{@documentContainer.id}}
-        >
-          {{t 'attachments.attachments'}}
-          {{#if this.attachmentCount}}( {{this.attachmentCount}} ){{/if}}
-        </AuLink>
+        {{#unless @useModernSidebar}}
+          <AuLink
+            @route='{{this.backRouteName}}.attachments'
+            class='au-u-margin-bottom-none'
+            @skin='button-secondary'
+            @icon='attachment'
+            @iconAlignment='left'
+            @model={{@documentContainer.id}}
+          >
+            {{t 'attachments.attachments'}}
+            {{#if this.attachmentCount}}( {{this.attachmentCount}} ){{/if}}
+          </AuLink>
+        {{/unless}}
         <AuLink
           @route='{{this.backRouteName}}.revisions'
           class='au-u-margin-bottom-none'

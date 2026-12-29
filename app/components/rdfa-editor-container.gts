@@ -75,6 +75,9 @@ import type {
 } from '@lblod/ember-rdfa-editor/components/_private/relationship-editor/types';
 import ContextualActionsContainer from '@lblod/ember-rdfa-editor/components/plugins/contextual-actions/container';
 import type { GetContextualActionGroups } from '@lblod/ember-rdfa-editor/plugins/contextual-actions';
+import type { EditorTab } from '@lblod/ember-rdfa-editor/components/editor-tabs';
+import { devToolsTab } from '@lblod/ember-rdfa-editor/plugins/dev-tools/tab';
+import { not } from 'ember-truth-helpers';
 
 interface Sig {
   Args: {
@@ -93,9 +96,9 @@ interface Sig {
     shouldEditRdfa?: boolean;
     property?: string;
     contextualActionGroupGetters?: GetContextualActionGroups;
+    editorTabs?: EditorTab[];
   };
   Blocks: {
-    sidebarLeft: [{ controller: SayController }];
     toolbar: [{ controller: SayController }];
     sidebarCollapsible: [{ controller: SayController }];
     sidebar: [{ controller: SayController }];
@@ -234,6 +237,24 @@ export default class RdfaEditorContainerComponent extends Component<Sig> {
     return this.args.contextualActionGroupGetters ?? [];
   }
 
+  get editorTabs() {
+    const tabs = [...(this.args.editorTabs ?? [])];
+    if (this.args.shouldEditRdfa) {
+      tabs.push(this.devToolsTab);
+    }
+    return tabs;
+  }
+
+  get hasEditorTabs() {
+    return Boolean(this.args.editorTabs);
+  }
+
+  get devToolsTab() {
+    return devToolsTab({
+      optionGeneratorConfig: this.optionGeneratorConfigTaskified,
+    });
+  }
+
   <template>
     <AuBodyContainer
       {{!@glint-expect-error glint doesn't know about rdfa (yet)}}
@@ -262,11 +283,13 @@ export default class RdfaEditorContainerComponent extends Component<Sig> {
       {{#if this.ready}}
         <EditorContainer
           @controller={{this.controller}}
-          @editorOptions={{hash showPaper=true showToolbarBottom=false}}
+          @editorOptions={{hash
+            showPaper=true
+            showToolbarBottom=false
+            showSidebarLeft=this.hasEditorTabs
+            showSidebarRight=(not this.hasEditorTabs)
+          }}
         >
-          <:sidebarLeft as |container|>
-            {{yield (hash controller=container.controller) to='sidebarLeft'}}
-          </:sidebarLeft>
           <:toolbar as |container|>
             <ResponsiveToolbar>
               <:main as |Tb|>
@@ -400,53 +423,67 @@ export default class RdfaEditorContainerComponent extends Component<Sig> {
               />
             {{/if}}
           </:default>
+          <:sidebarLeft as |container|>
+            {{#if this.hasEditorTabs}}
+              <Sidebar
+                @useNew={{true}}
+                @controller={{container.controller}}
+                @tabs={{this.editorTabs}}
+                @panelPlacement='right'
+              />
+            {{/if}}
+          </:sidebarLeft>
           <:sidebarRight as |container|>
-            <Sidebar as |Sidebar|>
-              {{#if (has-block 'sidebarCollapsible')}}
-                <Sidebar.Collapsible
-                  @title={{t 'utils.insert'}}
-                  @expanded={{true}}
-                >
-                  {{yield
-                    (hash controller=container.controller)
-                    to='sidebarCollapsible'
-                  }}
-                </Sidebar.Collapsible>
-              {{/if}}
-              {{yield (hash controller=container.controller) to='sidebar'}}
-              {{#if @shouldEditRdfa}}
-                <div class='au-u-flex au-u-flex--column au-u-flex--spaced-tiny'>
-                  {{#if this.activeNode}}
-                    <NodeControlsCard
-                      @node={{this.activeNode}}
-                      @controller={{container.controller}}
-                    />
-                    <RelationshipEditorCard
-                      @node={{this.activeNode}}
-                      @controller={{container.controller}}
-                      @optionGeneratorConfig={{this.optionGeneratorConfigTaskified}}
-                    />
-                    <DocImportedResourceEditorCard
-                      @controller={{container.controller}}
-                      @optionGeneratorConfig={{this.optionGeneratorConfigTaskified}}
-                    />
-                    <ImportedResourceLinkerCard
-                      @node={{this.activeNode}}
-                      @controller={{container.controller}}
-                    />
-                    <ExternalTripleEditorCard
-                      @node={{this.activeNode}}
-                      @controller={{container.controller}}
-                    />
-                    <DebugInfo @node={{this.activeNode}} />
-                    <AttributeEditor
-                      @node={{this.activeNode}}
-                      @controller={{container.controller}}
-                    />
-                  {{/if}}
-                </div>
-              {{/if}}
-            </Sidebar>
+            {{#unless this.hasEditorTabs}}
+              <Sidebar as |Sidebar|>
+                {{#if (has-block 'sidebarCollapsible')}}
+                  <Sidebar.Collapsible
+                    @title={{t 'utils.insert'}}
+                    @expanded={{true}}
+                  >
+                    {{yield
+                      (hash controller=container.controller)
+                      to='sidebarCollapsible'
+                    }}
+                  </Sidebar.Collapsible>
+                {{/if}}
+                {{yield (hash controller=container.controller) to='sidebar'}}
+                {{#if @shouldEditRdfa}}
+                  <div
+                    class='au-u-flex au-u-flex--column au-u-flex--spaced-tiny'
+                  >
+                    {{#if this.activeNode}}
+                      <NodeControlsCard
+                        @node={{this.activeNode}}
+                        @controller={{container.controller}}
+                      />
+                      <RelationshipEditorCard
+                        @node={{this.activeNode}}
+                        @controller={{container.controller}}
+                        @optionGeneratorConfig={{this.optionGeneratorConfigTaskified}}
+                      />
+                      <DocImportedResourceEditorCard
+                        @controller={{container.controller}}
+                        @optionGeneratorConfig={{this.optionGeneratorConfigTaskified}}
+                      />
+                      <ImportedResourceLinkerCard
+                        @node={{this.activeNode}}
+                        @controller={{container.controller}}
+                      />
+                      <ExternalTripleEditorCard
+                        @node={{this.activeNode}}
+                        @controller={{container.controller}}
+                      />
+                      <DebugInfo @node={{this.activeNode}} />
+                      <AttributeEditor
+                        @node={{this.activeNode}}
+                        @controller={{container.controller}}
+                      />
+                    {{/if}}
+                  </div>
+                {{/if}}
+              </Sidebar>
+            {{/unless}}
           </:sidebarRight>
         </EditorContainer>
       {{/if}}

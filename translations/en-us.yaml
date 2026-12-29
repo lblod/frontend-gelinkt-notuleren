@@ -18,6 +18,9 @@ agendapoint:
   making-copy: Making copy...
   copy-parts-link: Copy decision parts
   no-title: no title
+  insert-tab:
+    structures: Structures
+    insert-article-freely: Insert article freely
 
 administrative-body-select:
   period: 'period'
@@ -53,7 +56,6 @@ attachments:
   drag: Drag a file here to attach it
   filename: Filename
   filesize: Filesize
-  download: Download
   delete: Delete
   type: Type
   decision: Decision
@@ -61,6 +63,8 @@ attachments:
   regulatory: regulatory
   no-decisions-found: No decisions found
   decision-required: Only attachments linked to a decision are included in the publication.
+attachments-plugin:
+  tab-title: Attachments
 
 behandeling-list:
   public-past: Content was published
@@ -718,6 +722,8 @@ regulatory-statement:
   page-title: Regulatory statement
   history: History
   copy-parts-link: Copy regulatory statement parts
+  insert-tab:
+    structures: Structures
 
 signature-confirmation:
   modal-title: 'Confirm signing of '

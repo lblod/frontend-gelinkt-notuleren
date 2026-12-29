@@ -1,6 +1,6 @@
 import Component from '@glimmer/component';
 import { task } from 'ember-concurrency';
-import { cached, tracked } from '@glimmer/tracking';
+import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { service } from '@ember/service';
 import { modifier } from 'ember-modifier';
@@ -41,7 +41,7 @@ import TemplateCommentEdit from '@lblod/ember-rdfa-editor-lblod-plugins/componen
 import LocationInsert from '@lblod/ember-rdfa-editor-lblod-plugins/components/location-plugin/insert';
 import WorshipInsert from '@lblod/ember-rdfa-editor-lblod-plugins/components/worship-plugin/insert';
 import LmbInsert from '@lblod/ember-rdfa-editor-lblod-plugins/components/lmb-plugin/insert';
-import RoadsignRegulationCard from '@lblod/say-roadsign-regulation-plugin/components/roadsign-regulation-card';
+import WrappedRoadsignCard from '@lblod/say-roadsign-regulation-plugin/components/wrapped-roadsign-card';
 import LpdcInsert from '@lblod/ember-rdfa-editor-lblod-plugins/components/lpdc-plugin/lpdc-insert';
 import MandateeTableInsert from '@lblod/ember-rdfa-editor-lblod-plugins/components/mandatee-table-plugin/insert';
 import MandateeTableConfigure from '@lblod/ember-rdfa-editor-lblod-plugins/components/mandatee-table-plugin/configure';
@@ -63,8 +63,9 @@ import DownloadDocument from 'frontend-gelinkt-notuleren/components/download-doc
 import { DRAFT_STATUS_ID } from 'frontend-gelinkt-notuleren/utils/constants';
 import type DocumentContainerModel from 'frontend-gelinkt-notuleren/models/document-container';
 import RdfaEditorContainer from 'frontend-gelinkt-notuleren/components/rdfa-editor-container';
+import { attachmentsTab } from 'frontend-gelinkt-notuleren/components/editor-plugins/attachments/tab';
 import ConfirmRouteLeave from 'frontend-gelinkt-notuleren/components/confirm-route-leave';
-import ArImporterSidebarWidget from '@lblod/say-ar-design-plugin/components/sidebar-widget';
+import WrappedArDesignSidebar from '@lblod/say-ar-design-plugin/components/wrapped-ar-design-sidebar';
 import RegulatoryStatementsSidebarInsert from 'frontend-gelinkt-notuleren/components/editor-plugins/regulatory-statements/sidebar-insert';
 import type ZittingModel from 'frontend-gelinkt-notuleren/models/zitting';
 import AgendapointDocumentInformationModal from 'frontend-gelinkt-notuleren/components/agendapoint-document-information-modal';
@@ -77,7 +78,6 @@ import DatePopoverContainer from '@lblod/ember-rdfa-editor-lblod-plugins/compone
 import { queryVariables } from '@lblod/say-roadsign-regulation-plugin/plugin/queries/variable';
 import ENV from 'frontend-gelinkt-notuleren/config/environment';
 import type { Variable } from '@lblod/say-roadsign-regulation-plugin/plugin/schemas/variable';
-import Sidebar from '@lblod/ember-rdfa-editor/components/sidebar';
 import type CurrentSessionService from 'frontend-gelinkt-notuleren/services/current-session';
 import type { TOC } from '@ember/component/template-only';
 import type DecisionService from 'frontend-gelinkt-notuleren/services/decision';
@@ -142,6 +142,26 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
 
   get documentContainer() {
     return this.args.documentContainer;
+  }
+
+  get decisions() {
+    if (!this.editorDocument) {
+      return [];
+    }
+    return this.documentService.getDecisions(this.editorDocument);
+  }
+
+  get editorTabs(): EditorTab[] {
+    const documentInformation = this.documentInformationTab();
+    return [
+      ...this.agendapointEditor.editorTabs,
+      attachmentsTab({
+        intl: this.intl,
+        documentContainer: this.documentContainer,
+        decisions: this.decisions,
+      }),
+      ...(documentInformation ? [documentInformation] : []),
+    ];
   }
 
   get activeNode() {
@@ -424,9 +444,9 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
     await this.saveTask.perform();
   };
 
-  arDesignQuery: ArDesignQuery = (pagination) => {
-    return this.arDesignLoader.findDesigns(pagination);
-  };
+  get arDesignQuery(): ArDesignQuery {
+    return this.arDesignLoader.query;
+  }
 
   instructionVariableQueryWithMow = (uri: string): Promise<Variable[]> => {
     if (!uri) {
@@ -437,12 +457,7 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
     });
   };
 
-  @cached
-  get sidebarTabs() {
-    return [this.documentInformationTab()].filter((x) => x) as EditorTab[];
-  }
-
-  documentInformationTab = () => {
+  documentInformationTab = (): EditorTab | null => {
     if (!this.editorDocument) return null;
     const config = this.config;
     const editorDocument = this.editorDocument;
@@ -478,6 +493,7 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
             @documentContainer={{this.documentContainer}}
             @editorDocument={{this.editorDocument}}
             @meeting={{@returnToMeeting}}
+            @useModernSidebar={{@useModernSidebar}}
           />
           <AuDropdown @title={{t 'utils.file-options'}} @alignment='right'>
             {{! template-lint-disable require-context-role }}
@@ -621,41 +637,21 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
       {{this.setSchemaAndPlugins}}
     >
       {{#if this.schema}}
-        {{#if @useModernSidebar}}
-          <RdfaEditorContainer
-            @rdfaEditorInit={{this.handleRdfaEditorInit}}
-            @typeOfWrappingDiv='besluit:BehandelingVanAgendapunt'
-            @editorDocument={{this.editorDocument}}
-            @busy={{this.isBusy}}
-            @busyText={{this.busyText}}
-            @schema={{this.schema}}
-            @nodeViews={{this.nodeViews}}
-            @plugins={{this.plugins}}
-            @shouldEditRdfa={{false}}
-            @contextualActionGroupGetters={{this.contextualActionGroupGetters}}
-          >
-            <:sidebarLeft as |container|>
-              <Sidebar
-                @controller={{container.controller}}
-                @tabs={{this.sidebarTabs}}
-                @useNew={{true}}
-              />
-            </:sidebarLeft>
-          </RdfaEditorContainer>
-        {{else}}
-          <RdfaEditorContainer
-            @rdfaEditorInit={{this.handleRdfaEditorInit}}
-            @typeOfWrappingDiv='besluit:BehandelingVanAgendapunt'
-            @editorDocument={{this.editorDocument}}
-            @busy={{this.isBusy}}
-            @busyText={{this.busyText}}
-            @schema={{this.schema}}
-            @nodeViews={{this.nodeViews}}
-            @plugins={{this.plugins}}
-            @shouldEditRdfa={{false}}
-            @contextualActionGroupGetters={{this.contextualActionGroupGetters}}
-          >
-            <:sidebarCollapsible as |container|>
+        <RdfaEditorContainer
+          @editorTabs={{if @useModernSidebar this.editorTabs}}
+          @rdfaEditorInit={{this.handleRdfaEditorInit}}
+          @typeOfWrappingDiv='besluit:BehandelingVanAgendapunt'
+          @editorDocument={{this.editorDocument}}
+          @busy={{this.isBusy}}
+          @busyText={{this.busyText}}
+          @schema={{this.schema}}
+          @nodeViews={{this.nodeViews}}
+          @plugins={{this.plugins}}
+          @shouldEditRdfa={{false}}
+          @contextualActionGroupGetters={{this.contextualActionGroupGetters}}
+        >
+          <:sidebarCollapsible as |container|>
+            {{#unless @useModernSidebar}}
               <InsertArticleComponent
                 @controller={{container.controller}}
                 @options={{this.config.insertArticle}}
@@ -665,12 +661,14 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
                 @config={{this.config.citation}}
               />
               <DateInsert @controller={{container.controller}} />
-              <RoadsignRegulationCard
+              <WrappedRoadsignCard
+                @measureVersion={{this.agendapointEditor.measureVersion}}
                 @controller={{container.controller}}
                 @options={{this.config.roadsignRegulation}}
               />
               {{#if (featureFlag 'arImport')}}
-                <ArImporterSidebarWidget
+                <WrappedArDesignSidebar
+                  @measureVersion={{this.agendapointEditor.measureVersion}}
                   @controller={{container.controller}}
                   @designQuery={{this.arDesignQuery}}
                   @processDocumentHeadlessly={{this.agendapointEditor.processDocumentHeadlessly}}
@@ -726,8 +724,10 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
                   @node={{this.activeNode}}
                 />
               {{/if}}
-            </:sidebarCollapsible>
-            <:sidebar as |container|>
+            {{/unless}}
+          </:sidebarCollapsible>
+          <:sidebar as |container|>
+            {{#unless @useModernSidebar}}
               <StructureControlCard @controller={{container.controller}} />
               <CitationCard
                 @controller={{container.controller}}
@@ -764,9 +764,9 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
                 />
               {{/if}}
               <DocumentValidationCard @controller={{container.controller}} />
-            </:sidebar>
-          </RdfaEditorContainer>
-        {{/if}}
+            {{/unless}}
+          </:sidebar>
+        </RdfaEditorContainer>
       {{/if}}
     </div>
     <ConfirmRouteLeave

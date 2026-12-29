@@ -18,6 +18,9 @@ agendapoint:
   making-copy: Kopie aan het maken
   copy-parts-link: Kopieer besluit en onderdelen
   no-title: geen titel
+  insert-tab:
+    structures: Structuren
+    insert-article-freely: Artikel vrij invoegen
 
 administrative-body-select:
   period: 'periode'
@@ -53,7 +56,6 @@ attachments:
   drag: Sleep de bestanden naar hier om toe te voegen
   filename: Bestandsnaam
   filesize: Bestandsgrootte
-  download: Downloaden
   delete: Verwijderen
   type: Type
   decision: Besluit
@@ -61,6 +63,8 @@ attachments:
   regulatory: regelgevend
   no-decisions-found: Geen besluiten gevonden
   decision-required: Enkel bijlagen bij een besluit worden opgenomen in de publicatie.
+attachments-plugin:
+  tab-title: Bijlagen
 
 behandeling-list:
   public-past: Inhoud werd gepubliceerd
@@ -724,6 +728,8 @@ regulatory-statement:
   page-title: Reglementaire bijlage
   history: Historiek
   copy-parts-link: Kopieer reglementaire bijlage en onderdelen
+  insert-tab:
+    structures: Structuren
 
 signature-confirmation:
   modal-title: 'Bevestig ondertekenen van '

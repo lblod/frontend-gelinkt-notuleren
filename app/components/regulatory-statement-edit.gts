@@ -170,6 +170,16 @@ import type DocumentContainerModel from 'frontend-gelinkt-notuleren/models/docum
 import AppChrome from 'frontend-gelinkt-notuleren/components/app-chrome';
 import DownloadDocument from 'frontend-gelinkt-notuleren/components/download-document';
 import RdfaEditorContainer from 'frontend-gelinkt-notuleren/components/rdfa-editor-container';
+import { insertTab } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
+import { insertArticleStructures } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/article-structure-plugin/insert-entries';
+import { insertCitation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/citation-plugin/insert-entry';
+import { insertDate } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/date/insert-entry';
+import { insertLocation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/insert-location-entry';
+import { insertSnippetRdfa } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/snippet-plugin/insert-snippet-rdfa-entry';
+import { insertTemplateComment } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/template-comments-plugin/insert-entry';
+import { insertWorship } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin/insert-entry';
+import { insertLmb } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lmb-plugin/insert-entry';
+import type { EditorTab } from '@lblod/ember-rdfa-editor/components/editor-tabs';
 import ConfirmRouteLeave from 'frontend-gelinkt-notuleren/components/confirm-route-leave';
 import humanFriendlyDate from 'frontend-gelinkt-notuleren/helpers/human-friendly-date';
 import AuModal from '@appuniversum/ember-appuniversum/components/au-modal';
@@ -186,6 +196,7 @@ interface RegulatoryStatementEditSig {
     documentContainer: DocumentContainerModel;
     editorDocument: EditorDocumentModel;
     standardTemplates: StandardTemplate[];
+    useModernSidebar?: boolean;
   };
 }
 
@@ -401,6 +412,45 @@ export default class RegulatoryStatementEdit extends Component<RegulatoryStateme
         },
       },
     };
+  }
+
+  get editorTabs(): EditorTab[] {
+    const entries = [
+      {
+        type: 'group' as const,
+        title: this.intl.t('regulatory-statement.insert-tab.structures'),
+        actions: insertArticleStructures({
+          intl: this.intl,
+          options: this.config.structures,
+        }),
+      },
+      insertCitation({ config: this.config.citation }),
+      insertDate({ intl: this.intl }),
+      insertLocation({
+        config: this.config.location,
+        defaultMunicipality: this.currentSession.may(
+          'set-default-municipality-in-location-insert',
+        )
+          ? this.defaultMunicipality?.naam
+          : undefined,
+        insertPlaceholder: true,
+      }),
+      insertSnippetRdfa({ config: this.config.snippet }),
+      insertTemplateComment({ intl: this.intl }),
+    ];
+    if (this.currentSession.may('insert-editor-worship')) {
+      entries.push(insertWorship({ config: this.config.worship }));
+    }
+    if (this.currentSession.may('insert-editor-lmb')) {
+      entries.push(insertLmb({ config: this.config.lmb }));
+    }
+    return [
+      insertTab({
+        intl: this.intl,
+        enableSearch: true,
+        entries,
+      }),
+    ];
   }
 
   fetchRevisions = task(async () => {
@@ -645,6 +695,7 @@ export default class RegulatoryStatementEdit extends Component<RegulatoryStateme
       prefix='eli: http://data.europa.eu/eli/ontology# prov: http://www.w3.org/ns/prov# mandaat: http://data.vlaanderen.be/ns/mandaat# besluit: http://data.vlaanderen.be/ns/besluit# say:https://say.data.gift/ns/ dct: http://purl.org/dc/terms/ ext:http://mu.semte.ch/vocabularies/ext/'
     >
       <RdfaEditorContainer
+        @editorTabs={{if @useModernSidebar this.editorTabs}}
         @rdfaEditorInit={{this.handleRdfaEditorInit}}
         @typeOfWrappingDiv='lblodgn:ReglementaireBijlage'
         @editorDocument={{this.editorDocument}}
@@ -662,79 +713,83 @@ export default class RegulatoryStatementEdit extends Component<RegulatoryStateme
           </div>
         </:toolbar>
         <:sidebarCollapsible as |container|>
-          <ArticleStructureCard
-            @controller={{container.controller}}
-            @options={{this.config.structures}}
-          />
-          <CitationInsert
-            @controller={{container.controller}}
-            @config={{this.config.citation}}
-          />
-          <DateInsert @controller={{container.controller}} />
-          <StandardTemplateCard
-            @controller={{container.controller}}
-            @templates={{@standardTemplates}}
-          />
-          <TemplateCommentInsert @controller={{container.controller}} />
-          <LocationInsert
-            @controller={{container.controller}}
-            @defaultMunicipality={{if
-              (userMay 'set-default-municipality-in-location-insert')
-              (get this.defaultMunicipality 'naam')
-            }}
-            @config={{this.config.location}}
-            @insertPlaceholder={{true}}
-          />
-          {{#if (userMay 'insert-editor-worship')}}
-            <WorshipInsert
+          {{#unless @useModernSidebar}}
+            <ArticleStructureCard
               @controller={{container.controller}}
-              @config={{this.config.worship}}
+              @options={{this.config.structures}}
             />
-          {{/if}}
-          {{#if (userMay 'insert-editor-lmb')}}
-            <LmbInsert
+            <CitationInsert
+              @controller={{container.controller}}
+              @config={{this.config.citation}}
+            />
+            <DateInsert @controller={{container.controller}} />
+            <StandardTemplateCard
+              @controller={{container.controller}}
+              @templates={{@standardTemplates}}
+            />
+            <TemplateCommentInsert @controller={{container.controller}} />
+            <LocationInsert
+              @controller={{container.controller}}
+              @defaultMunicipality={{if
+                (userMay 'set-default-municipality-in-location-insert')
+                this.defaultMunicipality?.naam
+              }}
+              @config={{this.config.location}}
+              @insertPlaceholder={{true}}
+            />
+            {{#if (userMay 'insert-editor-worship')}}
+              <WorshipInsert
+                @controller={{container.controller}}
+                @config={{this.config.worship}}
+              />
+            {{/if}}
+            {{#if (userMay 'insert-editor-lmb')}}
+              <LmbInsert
+                @controller={{container.controller}}
+                @config={{this.config.lmb}}
+              />
+            {{/if}}
+
+            {{#if this.activeNode}}
+              <SnippetInsert
+                @controller={{container.controller}}
+                @config={{this.config.snippet}}
+                @node={{this.activeNode}}
+              />
+            {{/if}}
+          {{/unless}}
+        </:sidebarCollapsible>
+        <:sidebar as |container|>
+          {{#unless @useModernSidebar}}
+            <StructureControlCard @controller={{container.controller}} />
+            <CitationCard
+              @controller={{container.controller}}
+              @config={{this.config.citation}}
+            />
+            <DateEdit
+              @controller={{container.controller}}
+              @options={{this.config.date}}
+            />
+            {{#if this.controller}}
+              <DatePopoverContainer
+                @controller={{this.controller}}
+                @options={{this.config.date}}
+              />
+            {{/if}}
+            <CodelistEdit
+              @controller={{container.controller}}
+              @options={{this.codelistEditOptions}}
+            />
+            <LocationEdit
+              @controller={{container.controller}}
+              @options={{this.locationEditOptions}}
+            />
+            <PersonEdit
               @controller={{container.controller}}
               @config={{this.config.lmb}}
             />
-          {{/if}}
-
-          {{#if this.activeNode}}
-            <SnippetInsert
-              @controller={{container.controller}}
-              @config={{this.config.snippet}}
-              @node={{this.activeNode}}
-            />
-          {{/if}}
-        </:sidebarCollapsible>
-        <:sidebar as |container|>
-          <StructureControlCard @controller={{container.controller}} />
-          <CitationCard
-            @controller={{container.controller}}
-            @config={{this.config.citation}}
-          />
-          <DateEdit
-            @controller={{container.controller}}
-            @options={{this.config.date}}
-          />
-          {{#if this.controller}}
-            <DatePopoverContainer
-              @controller={{this.controller}}
-              @options={{this.config.date}}
-            />
-          {{/if}}
-          <CodelistEdit
-            @controller={{container.controller}}
-            @options={{this.codelistEditOptions}}
-          />
-          <LocationEdit
-            @controller={{container.controller}}
-            @options={{this.locationEditOptions}}
-          />
-          <PersonEdit
-            @controller={{container.controller}}
-            @config={{this.config.lmb}}
-          />
-          <TemplateCommentEdit @controller={{container.controller}} />
+            <TemplateCommentEdit @controller={{container.controller}} />
+          {{/unless}}
         </:sidebar>
       </RdfaEditorContainer>
     </AuBodyContainer>
