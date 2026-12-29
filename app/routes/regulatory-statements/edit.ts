@@ -17,6 +17,12 @@ export default class RegulatoryStatementsEditRoute extends Route {
   @service declare standardTemplate: StandardTemplateService;
   @service declare features: Features;
 
+  queryParams = {
+    useModernSidebar: {
+      refreshModel: false,
+    },
+  };
+
   beforeModel(transition: Transition) {
     if (!this.currentSession.may('edit-regulatory-statement-content')) {
       const id = transition.to?.params?.['id'];
