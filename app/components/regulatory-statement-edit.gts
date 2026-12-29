@@ -147,11 +147,13 @@ import DateEdit from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable
 import CodelistEdit from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/codelist/edit';
 import LocationEdit from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/location/edit';
 import PersonEdit from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/person/edit';
+import StandardTemplateCard from '@lblod/ember-rdfa-editor-lblod-plugins/components/standard-template-plugin/card';
 import TemplateCommentInsert from '@lblod/ember-rdfa-editor-lblod-plugins/components/template-comments-plugin/insert';
 import TemplateCommentEdit from '@lblod/ember-rdfa-editor-lblod-plugins/components/template-comments-plugin/edit-card';
 import LocationInsert from '@lblod/ember-rdfa-editor-lblod-plugins/components/location-plugin/insert';
 import WorshipInsert from '@lblod/ember-rdfa-editor-lblod-plugins/components/worship-plugin/insert';
 import LmbInsert from '@lblod/ember-rdfa-editor-lblod-plugins/components/lmb-plugin/insert';
+import type StandardTemplate from '@lblod/ember-rdfa-editor-lblod-plugins/models/template';
 import type { WorshipPluginConfig } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin';
 
 import ENV from 'frontend-gelinkt-notuleren/config/environment';
@@ -192,6 +194,7 @@ interface RegulatoryStatementEditSig {
     meetingId: string;
     documentContainer: DocumentContainerModel;
     editorDocument: EditorDocumentModel;
+    standardTemplates: StandardTemplate[];
     useModernSidebar?: boolean;
   };
 }
@@ -719,6 +722,10 @@ export default class RegulatoryStatementEdit extends Component<RegulatoryStateme
               @config={{this.config.citation}}
             />
             <DateInsert @controller={{container.controller}} />
+            <StandardTemplateCard
+              @controller={{container.controller}}
+              @templates={{@standardTemplates}}
+            />
             <TemplateCommentInsert @controller={{container.controller}} />
             <LocationInsert
               @controller={{container.controller}}
