@@ -126,9 +126,9 @@ export default class AttachmentsTabUI extends Component<AttachmentsTabUISignatur
     </div>
 
     {{#if this.hasAttachments}}
-      <div class='au-c-attachments'>
+      <div class='attachments-tab--attachment-container'>
         {{#each this.attachments as |attachment|}}
-          <div class='au-c-attachment'>
+          <div class='attachments-tab--attachment'>
             {{#let attachment.file.content as |file|}}
               {{#if file}}
                 <div

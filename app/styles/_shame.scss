@@ -92,7 +92,7 @@ body {
   padding: $au-unit-tiny * 1.5;
   position: relative;
 
-  & + & {
+  &+& {
     border-top: 0.1rem dotted $au-gray-300;
   }
 
@@ -130,7 +130,7 @@ body {
   padding: $au-unit-tiny * 1.5;
   position: relative;
 
-  & + & {
+  &+& {
     border-top: 0.1rem dotted $au-gray-300;
   }
 
@@ -159,6 +159,7 @@ body {
 }
 
 .au-c-datepicker {
+
   input,
   .datepicker {
     display: block;
@@ -188,8 +189,7 @@ body {
 }
 
 // Fix dropdown above
-.ember-basic-dropdown-content--above
-  .ember-power-select-dropdown.ember-basic-dropdown-content--below,
+.ember-basic-dropdown-content--above .ember-power-select-dropdown.ember-basic-dropdown-content--below,
 .ember-power-select-dropdown.ember-basic-dropdown-content--in-place {
   border-bottom: 0;
   border-top: 0.1rem solid $au-gray-300;
@@ -226,7 +226,7 @@ body {
 .au-c-card--flex.au-c-card--expandable.au-c-card--publish {
   padding: 0 !important;
 
-  > .au-c-card__header--clickable {
+  >.au-c-card__header--clickable {
     align-items: center;
     padding: $au-unit-small;
     margin-bottom: 0;
@@ -253,7 +253,7 @@ body {
     }
   }
 
-  > .au-c-card__content {
+  >.au-c-card__content {
     padding: $au-unit-small;
   }
 
@@ -263,7 +263,7 @@ body {
 }
 
 .au-c-modal--publish {
-  > .au-c-modal__body {
+  >.au-c-modal__body {
     padding: 0;
   }
 }
@@ -384,11 +384,11 @@ body {
   min-width: 150px;
 }
 
-.au-c-attachments {
+.attachments-tab--attachment-container {
   border-bottom: 0.1rem solid $au-gray-300;
 }
 
-.au-c-attachment {
+.attachments-tab--attachment {
   padding: $au-unit-small 0;
   border-top: 0.1rem solid $au-gray-300;
 }
@@ -443,8 +443,8 @@ body {
     border-bottom-color: $au-blue-900;
   }
 
-  .has-tooltip:hover > &,
-  .has-tooltip:focus > & {
+  .has-tooltip:hover>&,
+  .has-tooltip:focus>& {
     display: block;
   }
 }
@@ -576,6 +576,7 @@ body {
 
 // Fix app with environment banner @TODO: rework app component
 .au-c-app--environment {
+
   // Fix main container height
   .au-c-main-container {
     height: calc(100vh - 92px);
@@ -607,29 +608,29 @@ div.table-of-contents {
   }
 }
 
-[property='say:hasPart'] + [property='say:hasPart'] {
+[property='say:hasPart']+[property='say:hasPart'] {
   margin-top: $au-unit !important;
 }
 
 [property='say:hasPart'] {
-  [property='say:heading'] + [property='say:body'] {
+  [property='say:heading']+[property='say:body'] {
     margin-top: $au-unit-tiny !important;
   }
 }
 
-[typeof='https://say.data.gift/ns/Title'] > [property='say:heading'] {
+[typeof='https://say.data.gift/ns/Title']>[property='say:heading'] {
   @extend .au-c-heading--3;
 }
 
-[typeof='https://say.data.gift/ns/Chapter'] > [property='say:heading'] {
+[typeof='https://say.data.gift/ns/Chapter']>[property='say:heading'] {
   @extend .au-c-heading--4;
 }
 
-[typeof='https://say.data.gift/ns/Section'] > [property='say:heading'] {
+[typeof='https://say.data.gift/ns/Section']>[property='say:heading'] {
   @extend .au-c-heading--5;
 }
 
-[typeof='https://say.data.gift/ns/Subsection'] > [property='say:heading'] {
+[typeof='https://say.data.gift/ns/Subsection']>[property='say:heading'] {
   @extend .au-c-heading--6;
 }
 
@@ -643,8 +644,7 @@ div.table-of-contents {
   border-radius: 0.3rem;
   background-color: var(--au-white);
   appearance: none;
-  background: url(data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0Ljk1IDEwIj48ZGVmcz48c3R5bGU+LmNscy0xe2ZpbGw6I2ZmZjt9LmNscy0ye2ZpbGw6IzQ0NDt9PC9zdHlsZT48L2RlZnM+PHRpdGxlPmFycm93czwvdGl0bGU+PHJlY3QgY2xhc3M9ImNscy0xIiB3aWR0aD0iNC45NSIgaGVpZ2h0PSIxMCIvPjxwb2x5Z29uIGNsYXNzPSJjbHMtMiIgcG9pbnRzPSIxLjQxIDQuNjcgMi40OCAzLjE4IDMuNTQgNC42NyAxLjQxIDQuNjciLz48cG9seWdvbiBjbGFzcz0iY2xzLTIiIHBvaW50cz0iMy41NCA1LjMzIDIuNDggNi44MiAxLjQxIDUuMzMgMy41NCA1LjMzIi8+PC9zdmc+)
-    no-repeat;
+  background: url(data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0Ljk1IDEwIj48ZGVmcz48c3R5bGU+LmNscy0xe2ZpbGw6I2ZmZjt9LmNscy0ye2ZpbGw6IzQ0NDt9PC9zdHlsZT48L2RlZnM+PHRpdGxlPmFycm93czwvdGl0bGU+PHJlY3QgY2xhc3M9ImNscy0xIiB3aWR0aD0iNC45NSIgaGVpZ2h0PSIxMCIvPjxwb2x5Z29uIGNsYXNzPSJjbHMtMiIgcG9pbnRzPSIxLjQxIDQuNjcgMi40OCAzLjE4IDMuNTQgNC42NyAxLjQxIDQuNjciLz48cG9seWdvbiBjbGFzcz0iY2xzLTIiIHBvaW50cz0iMy41NCA1LjMzIDIuNDggNi44MiAxLjQxIDUuMzMgMy41NCA1LjMzIi8+PC9zdmc+) no-repeat;
   background-position: right;
   background-size: 3rem 3rem;
 }
@@ -683,6 +683,7 @@ div.table-of-contents {
 
 div[typeof='besluit:Zitting'] {
   div[property='besluit:heeftStemming'] {
+
     div[property='besluit:heeftVoorstander'],
     div[property='besluit:heeftTegenstander'],
     div[property='besluit:heeftOnthouder'] {
@@ -726,23 +727,26 @@ div[typeof='besluit:Zitting'] {
   border: 1px solid var(--au-gray-300);
   color: var(--au-gray-300);
   padding: 20px;
+
   .au-c-template * {
     color: var(--au-gray-600);
   }
 }
+
 div[typeof='besluitpublicatie:Documentonderdeel'] {
   cursor: default;
+
   &:hover {
     border: 0.1rem solid var(--au-gray-400);
   }
+
   span.mark-highlight-manual {
     background-color: var(--au-gray-300);
     color: var(--au-gray-900);
   }
-  [typeof='ext:Mapping'] [property='dct:type'] + [property='ext:content']:after,
-  [typeof='ext:Mapping']
-    [property='ext:codelist']
-    + [property='ext:content']:after {
+
+  [typeof='ext:Mapping'] [property='dct:type']+[property='ext:content']:after,
+  [typeof='ext:Mapping'] [property='ext:codelist']+[property='ext:content']:after {
     background-image: none;
     height: 0;
     width: 0;
@@ -765,11 +769,13 @@ div[typeof='besluitpublicatie:Documentonderdeel'] {
   border-left: 0.1rem solid var(--au-gray-300);
   border-right: 0.1rem solid var(--au-gray-300);
 }
+
 .au-c-data-table:has(.au-c-data-table-without-pagination) {
   .au-c-data-table__actions {
     display: none;
   }
 }
+
 .download-meeting-part-downloaded {
   color: var(--au-green-700);
   border-color: var(--au-green-700);
@@ -785,6 +791,7 @@ div[typeof='besluitpublicatie:Documentonderdeel'] {
   .rdfa-editor-container__small-screen {
     display: block;
   }
+
   .rdfa-editor-container__big-screen {
     display: none;
   }
@@ -794,6 +801,7 @@ div[typeof='besluitpublicatie:Documentonderdeel'] {
   .rdfa-editor-container__small-screen {
     display: none;
   }
+
   .rdfa-editor-container__big-screen {
     display: block;
   }
