@@ -135,7 +135,6 @@ import {
 } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/structure-plugin/node';
 import type { StructurePluginOptions } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/structure-plugin/structure-types';
 import ToolbarButton from '@lblod/ember-rdfa-editor-lblod-plugins/components/table-of-contents-plugin/toolbar-button';
-import type StandardTemplate from '@lblod/ember-rdfa-editor-lblod-plugins/models/template';
 import type { WorshipPluginConfig } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin';
 
 import ENV from 'frontend-gelinkt-notuleren/config/environment';
@@ -162,7 +161,6 @@ import { insertTemplateComment } from '@lblod/ember-rdfa-editor-lblod-plugins/pl
 import { insertWorship } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin/insert-entry';
 import { insertLmb } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lmb-plugin/insert-entry';
 import type { EditorTab } from '@lblod/ember-rdfa-editor/components/editor-tabs';
-import { insertStandardTemplates } from 'frontend-gelinkt-notuleren/components/editor-plugins/standard-templates/insert-entry';
 import ConfirmRouteLeave from 'frontend-gelinkt-notuleren/components/confirm-route-leave';
 import humanFriendlyDate from 'frontend-gelinkt-notuleren/helpers/human-friendly-date';
 import AuModal from '@appuniversum/ember-appuniversum/components/au-modal';
@@ -177,7 +175,6 @@ interface RegulatoryStatementEditSig {
     meetingId: string;
     documentContainer: DocumentContainerModel;
     editorDocument: EditorDocumentModel;
-    standardTemplates: StandardTemplate[];
   };
 }
 
@@ -400,7 +397,6 @@ export default class RegulatoryStatementEdit extends Component<RegulatoryStateme
       },
       insertCitation({ config: this.config.citation }),
       insertDate({ intl: this.intl }),
-      insertStandardTemplates(this.args.standardTemplates),
       insertLocation({
         config: this.config.location,
         defaultMunicipality: this.currentSession.may(
