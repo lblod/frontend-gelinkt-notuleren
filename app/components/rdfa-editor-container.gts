@@ -95,7 +95,6 @@ interface Sig {
     shouldEditRdfa?: boolean;
     property?: string;
     contextualActionGroupGetters?: GetContextualActionGroups;
-    /** When present, the modern tabbed sidebar is rendered with these plugin tabs. */
     editorTabs?: EditorTab[];
   };
   Blocks: {
@@ -430,41 +429,6 @@ export default class RdfaEditorContainerComponent extends Component<Sig> {
                       to='sidebarCollapsible'
                     }}
                   </Sidebar.Collapsible>
-                {{/if}}
-                {{yield (hash controller=container.controller) to='sidebar'}}
-                {{#if @shouldEditRdfa}}
-                  <div
-                    class='au-u-flex au-u-flex--column au-u-flex--spaced-tiny'
-                  >
-                    {{#if this.activeNode}}
-                      <NodeControlsCard
-                        @node={{this.activeNode}}
-                        @controller={{container.controller}}
-                      />
-                      <RelationshipEditorCard
-                        @node={{this.activeNode}}
-                        @controller={{container.controller}}
-                        @optionGeneratorConfig={{this.optionGeneratorConfigTaskified}}
-                      />
-                      <DocImportedResourceEditorCard
-                        @controller={{container.controller}}
-                        @optionGeneratorConfig={{this.optionGeneratorConfigTaskified}}
-                      />
-                      <ImportedResourceLinkerCard
-                        @node={{this.activeNode}}
-                        @controller={{container.controller}}
-                      />
-                      <ExternalTripleEditorCard
-                        @node={{this.activeNode}}
-                        @controller={{container.controller}}
-                      />
-                      <DebugInfo @node={{this.activeNode}} />
-                      <AttributeEditor
-                        @node={{this.activeNode}}
-                        @controller={{container.controller}}
-                      />
-                    {{/if}}
-                  </div>
                 {{/if}}
               </Sidebar>
             {{/if}}
