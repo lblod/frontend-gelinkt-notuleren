@@ -50,6 +50,7 @@ app-chrome:
   changes-not-saved: Changes not saved
 
 attachments:
+  attachments: Attachments
   return: Document
   attach: Attach a file
   drag: Drag a file here to attach it

@@ -50,6 +50,7 @@ app-chrome:
   changes-not-saved: Wijzigingen niet bewaard
 
 attachments:
+  attachments: Bijlagen
   return: Document
   attach: Voeg een bestand toe
   drag: Sleep de bestanden naar hier om toe te voegen

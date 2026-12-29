@@ -19,11 +19,18 @@ import Editor from '@lblod/ember-rdfa-editor/components/editor';
 import Sidebar from '@lblod/ember-rdfa-editor/components/sidebar';
 import ResponsiveToolbar from '@lblod/ember-rdfa-editor/components/responsive-toolbar';
 
+import NodeControlsCard from '@lblod/ember-rdfa-editor/components/_private/node-controls/card';
+import DocImportedResourceEditorCard from '@lblod/ember-rdfa-editor/components/_private/doc-imported-resource-editor/card';
+import ImportedResourceLinkerCard from '@lblod/ember-rdfa-editor/components/_private/imported-resource-linker/card';
+import ExternalTripleEditorCard from '@lblod/ember-rdfa-editor/components/_private/external-triple-editor/card';
+import RelationshipEditorCard from '@lblod/ember-rdfa-editor/components/_private/relationship-editor/card';
 import {
   combineConfigs,
   documentConfig,
   lovConfig,
 } from '@lblod/ember-rdfa-editor/components/_private/relationship-editor/configs';
+import AttributeEditor from '@lblod/ember-rdfa-editor/components/_private/attribute-editor';
+import DebugInfo from '@lblod/ember-rdfa-editor/components/_private/debug-info';
 
 import type {
   NodeViewConstructor,
@@ -70,6 +77,7 @@ import ContextualActionsContainer from '@lblod/ember-rdfa-editor/components/plug
 import type { GetContextualActionGroups } from '@lblod/ember-rdfa-editor/plugins/contextual-actions';
 import type { EditorTab } from '@lblod/ember-rdfa-editor/components/editor-tabs';
 import { devToolsTab } from '@lblod/ember-rdfa-editor/plugins/dev-tools/tab';
+import { not } from 'ember-truth-helpers';
 
 interface Sig {
   Args: {
@@ -267,7 +275,12 @@ export default class RdfaEditorContainerComponent extends Component<Sig> {
       {{#if this.ready}}
         <EditorContainer
           @controller={{this.controller}}
-          @editorOptions={{hash showPaper=true showToolbarBottom=false}}
+          @editorOptions={{hash
+            showPaper=true
+            showToolbarBottom=false
+            showSidebarLeft=@editorTabs
+            showSidebarRight=(not @editorTabs)
+          }}
         >
           <:toolbar as |container|>
             <ResponsiveToolbar>
@@ -410,7 +423,10 @@ export default class RdfaEditorContainerComponent extends Component<Sig> {
                 @tabs={{this.editorTabs}}
                 @panelPlacement='right'
               />
-            {{else}}
+            {{/if}}
+          </:sidebarLeft>
+          <:sidebarRight as |container|>
+            {{#unless @editorTabs}}
               <Sidebar as |Sidebar|>
                 {{#if (has-block 'sidebarCollapsible')}}
                   <Sidebar.Collapsible
@@ -423,9 +439,44 @@ export default class RdfaEditorContainerComponent extends Component<Sig> {
                     }}
                   </Sidebar.Collapsible>
                 {{/if}}
+                {{yield (hash controller=container.controller) to='sidebar'}}
+                {{#if @shouldEditRdfa}}
+                  <div
+                    class='au-u-flex au-u-flex--column au-u-flex--spaced-tiny'
+                  >
+                    {{#if this.activeNode}}
+                      <NodeControlsCard
+                        @node={{this.activeNode}}
+                        @controller={{container.controller}}
+                      />
+                      <RelationshipEditorCard
+                        @node={{this.activeNode}}
+                        @controller={{container.controller}}
+                        @optionGeneratorConfig={{this.optionGeneratorConfigTaskified}}
+                      />
+                      <DocImportedResourceEditorCard
+                        @controller={{container.controller}}
+                        @optionGeneratorConfig={{this.optionGeneratorConfigTaskified}}
+                      />
+                      <ImportedResourceLinkerCard
+                        @node={{this.activeNode}}
+                        @controller={{container.controller}}
+                      />
+                      <ExternalTripleEditorCard
+                        @node={{this.activeNode}}
+                        @controller={{container.controller}}
+                      />
+                      <DebugInfo @node={{this.activeNode}} />
+                      <AttributeEditor
+                        @node={{this.activeNode}}
+                        @controller={{container.controller}}
+                      />
+                    {{/if}}
+                  </div>
+                {{/if}}
               </Sidebar>
-            {{/if}}
-          </:sidebarLeft>
+            {{/unless}}
+          </:sidebarRight>
         </EditorContainer>
       {{/if}}
     </AuBodyContainer>

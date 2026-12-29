@@ -50,6 +50,7 @@ Router.map(function () {
 
   this.route('agendapoints', { path: 'agendapoints/:id' }, function () {
     this.route('edit');
+    this.route('attachments');
     this.route('show');
     this.route('revisions');
     this.route('copy');
@@ -64,6 +65,7 @@ Router.map(function () {
         this.route('edit');
         this.route('copy');
         this.route('revisions');
+        this.route('attachments');
       });
       this.route('custom-voting', { path: '/custom-voting/:voting_id' });
     });
