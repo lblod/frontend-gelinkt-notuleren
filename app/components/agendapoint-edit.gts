@@ -86,6 +86,7 @@ import {
   isValidTypeChoice,
 } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/besluit-type-plugin/utils/besluit-type-instances';
 import DocumentInformationModal from '@lblod/ember-rdfa-editor-lblod-plugins/components/document-information-plugin/document-information-modal';
+import type { EditorTab } from '@lblod/ember-rdfa-editor/components/editor-tabs';
 
 interface AgendapointEditSig {
   Args: {
@@ -438,7 +439,7 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
 
   @cached
   get sidebarTabs() {
-    return [this.documentInformationTab()];
+    return [this.documentInformationTab()].filter((x) => x) as EditorTab[];
   }
 
   documentInformationTab = () => {
