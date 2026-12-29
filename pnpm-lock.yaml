@@ -37,8 +37,8 @@ catalogs:
       specifier: ^1.9.0
       version: 1.9.0
     '@lblod/ember-rdfa-editor-lblod-plugins':
-      specifier: 39.6.0-dev.a50a520f892253d4f1cf24d7cd9f36a0ff4d10f5
-      version: 39.6.0-dev.a50a520f892253d4f1cf24d7cd9f36a0ff4d10f5
+      specifier: 39.6.0-dev.73e177bb8d619aa428d1eb7cd796cd654fc5b32f
+      version: 39.6.0-dev.73e177bb8d619aa428d1eb7cd796cd654fc5b32f
     '@lblod/say-ar-design-plugin':
       specifier: 4.1.1
       version: 4.1.1
@@ -303,7 +303,7 @@ importers:
         version: 13.21.0-dev.0a158ef03e82eb20c9d6b50111b2a159b9a134f3(6938275c7b6e60f39cd84ce0108515a3)
       '@lblod/ember-rdfa-editor-lblod-plugins':
         specifier: 'catalog:'
-        version: 39.6.0-dev.a50a520f892253d4f1cf24d7cd9f36a0ff4d10f5(626e170f3056285fa13c8deb07315fa8)
+        version: 39.6.0-dev.73e177bb8d619aa428d1eb7cd796cd654fc5b32f(626e170f3056285fa13c8deb07315fa8)
       '@lblod/say-ar-design-plugin':
         specifier: 'catalog:'
         version: 4.1.1(93efce7574e075cfe1d04ed1ad4f9a49)
@@ -2093,8 +2093,8 @@ packages:
       ember-simple-auth: '>= 6.0.0'
       ember-source: '>= 4.0.0'
 
-  '@lblod/ember-rdfa-editor-lblod-plugins@39.6.0-dev.a50a520f892253d4f1cf24d7cd9f36a0ff4d10f5':
-    resolution: {integrity: sha512-B6EXUdNh4THeYmCTmE7pssLjX467PFl1W2/6uhNsRBKfpuDE8dvCkOKUqVMXKyb3Ge4D8RLcBVQ+PgTHft3wiw==}
+  '@lblod/ember-rdfa-editor-lblod-plugins@39.6.0-dev.73e177bb8d619aa428d1eb7cd796cd654fc5b32f':
+    resolution: {integrity: sha512-Lsp4ywh3V3BTyASKcf55AURomwOj4NSn9Khp0nubLsAGSzwClQLyHLAEuhi+Tljet/tfPEYKb4AEf/LMwo9ZkA==}
     engines: {node: '>= 18'}
     peerDependencies:
       '@appuniversum/ember-appuniversum': ^3.12.0 || ^4.0.0
@@ -12905,13 +12905,13 @@ snapshots:
       - '@babel/core'
       - supports-color
 
-  '@lblod/ember-rdfa-editor-lblod-plugins@39.6.0-dev.a50a520f892253d4f1cf24d7cd9f36a0ff4d10f5(626e170f3056285fa13c8deb07315fa8)':
+  '@lblod/ember-rdfa-editor-lblod-plugins@39.6.0-dev.73e177bb8d619aa428d1eb7cd796cd654fc5b32f(626e170f3056285fa13c8deb07315fa8)':
     dependencies:
       '@appuniversum/ember-appuniversum': 4.6.1(@babel/core@7.29.7(supports-color@8.1.1))(@ember/test-helpers@3.3.1(@babel/core@7.29.7(supports-color@8.1.1))(@glint/template@1.9.0)(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@glint/template@1.9.0)(rsvp@4.8.5)(supports-color@8.1.1)(webpack@5.111.1(postcss@8.5.14)(uglify-js@3.19.3)))(supports-color@8.1.1)(webpack@5.111.1(postcss@8.5.14)(uglify-js@3.19.3)))(@glimmer/component@1.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@glint/template@1.9.0)(miragejs@0.1.48)(supports-color@8.1.1)(tracked-built-ins@4.1.2(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))
       '@babel/core': 7.29.7(supports-color@8.1.1)
       '@codemirror/lang-html': 6.4.12
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.43.14
+      '@codemirror/view': 6.44.3
       '@curvenote/prosemirror-utils': 1.0.5(prosemirror-model@1.25.13)(prosemirror-state@1.4.4)
       '@ember/string': 3.1.1(supports-color@8.1.1)
       '@embroider/macros': 1.21.3(@babel/core@7.29.7(supports-color@8.1.1))(@glint/template@1.9.0)(supports-color@8.1.1)

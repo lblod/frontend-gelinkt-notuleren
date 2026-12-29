@@ -19,18 +19,11 @@ import Editor from '@lblod/ember-rdfa-editor/components/editor';
 import Sidebar from '@lblod/ember-rdfa-editor/components/sidebar';
 import ResponsiveToolbar from '@lblod/ember-rdfa-editor/components/responsive-toolbar';
 
-import NodeControlsCard from '@lblod/ember-rdfa-editor/components/_private/node-controls/card';
-import DocImportedResourceEditorCard from '@lblod/ember-rdfa-editor/components/_private/doc-imported-resource-editor/card';
-import ImportedResourceLinkerCard from '@lblod/ember-rdfa-editor/components/_private/imported-resource-linker/card';
-import ExternalTripleEditorCard from '@lblod/ember-rdfa-editor/components/_private/external-triple-editor/card';
-import RelationshipEditorCard from '@lblod/ember-rdfa-editor/components/_private/relationship-editor/card';
 import {
   combineConfigs,
   documentConfig,
   lovConfig,
 } from '@lblod/ember-rdfa-editor/components/_private/relationship-editor/configs';
-import AttributeEditor from '@lblod/ember-rdfa-editor/components/_private/attribute-editor';
-import DebugInfo from '@lblod/ember-rdfa-editor/components/_private/debug-info';
 
 import type {
   NodeViewConstructor,

@@ -16,6 +16,7 @@ export default class ApplicationRoute extends Route {
   @service session;
   @service plausible;
   @service intl;
+  @service decision;
 
   queryParams = {
     lang: {
@@ -27,7 +28,8 @@ export default class ApplicationRoute extends Route {
     this.updateFeatureFlags(transition.to.queryParams);
     await this.startAnalytics();
     await this.session.setup();
-    return this.loadCurrentSession();
+    await this.loadCurrentSession();
+    await this.decision.loadDecisionTypes();
   }
 
   model(params) {

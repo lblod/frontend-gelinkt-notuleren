@@ -89,7 +89,6 @@ export default class LinkedDecisionSelect extends Component<Sig> {
         }
       } LIMIT 20
     `;
-    console.log('Query: ', query);
     const queryResult = await executeQuery({
       query,
       endpoint: ENV.publicatieEndpoint,

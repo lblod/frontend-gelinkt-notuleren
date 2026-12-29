@@ -8,7 +8,7 @@ catalog:
   '@eslint/js': ^9.39.4
   '@faker-js/faker': ^10.4.0
   '@floating-ui/dom': ^1.7.6
-  '@lblod/ember-rdfa-editor-lblod-plugins': 39.6.0-dev.a50a520f892253d4f1cf24d7cd9f36a0ff4d10f5
+  '@lblod/ember-rdfa-editor-lblod-plugins': 39.6.0-dev.73e177bb8d619aa428d1eb7cd796cd654fc5b32f
   '@glint/template': ^1.9.0
   '@lblod/ember-rdfa-editor': 13.21.0-dev.0a158ef03e82eb20c9d6b50111b2a159b9a134f3
   '@lblod/say-ar-design-plugin': 4.1.1
