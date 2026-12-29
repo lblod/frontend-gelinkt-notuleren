@@ -1,10 +1,10 @@
 import Component from '@glimmer/component';
-import { tracked } from '@glimmer/tracking';
 import { service } from '@ember/service';
 import { on } from '@ember/modifier';
 import { task } from 'ember-concurrency';
 import perform from 'ember-concurrency/helpers/perform';
 import t from 'ember-intl/helpers/t';
+import { trackedFunction } from 'reactiveweb/function';
 import { eq } from 'ember-truth-helpers';
 import AuAlert from '@appuniversum/ember-appuniversum/components/au-alert';
 import AuButton from '@appuniversum/ember-appuniversum/components/au-button';
@@ -38,11 +38,9 @@ interface AttachmentsTabUISignature {
 export default class AttachmentsTabUI extends Component<AttachmentsTabUISignature> {
   @service declare store: StoreService;
 
-  @tracked attachments?: AttachmentModel[];
-
   constructor(owner: unknown, args: AttachmentsTabUISignature['Args']) {
     super(owner, args);
-    void this.fetchAttachments.perform();
+    void this.store.findRecord('concept', REGULATORY_TYPE_ID);
   }
 
   updateAttachmentIsRegulatory = task(
@@ -67,13 +65,13 @@ export default class AttachmentsTabUI extends Component<AttachmentsTabUISignatur
     },
   );
 
-  fetchAttachments = task(async () => {
-    this.attachments = await this.store.query<AttachmentModel>('attachment', {
-      'page[size]': 100,
-      'filter[document-container][:id:]': this.args.documentContainer.id,
-      include: ['type'],
-    });
+  attachmentData = trackedFunction(this, async () => {
+    return this.args.documentContainer.attachments;
   });
+
+  get attachments() {
+    return this.attachmentData.value ?? [];
+  }
 
   uploadedAttachment = task(async (fileId: number) => {
     const file = await this.store.findRecord<FileModel>('file', fileId);
@@ -90,9 +88,6 @@ export default class AttachmentsTabUI extends Component<AttachmentsTabUISignatur
     }
 
     await newAttachment.save();
-
-    //there has to be a better way to do this
-    await this.fetchAttachments.perform();
   });
 
   deleteAttachment = task(async (attachment: AttachmentModel) => {
@@ -110,7 +105,7 @@ export default class AttachmentsTabUI extends Component<AttachmentsTabUISignatur
     `attachment-decision-${attachment.id}`;
 
   get hasAttachments() {
-    return !!this.attachments?.length;
+    return !!this.attachments.length;
   }
 
   <template>

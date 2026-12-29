@@ -2,19 +2,27 @@ import Component from '@glimmer/component';
 import { task } from 'ember-concurrency';
 import { tracked } from '@glimmer/tracking';
 import { service } from '@ember/service';
+import { trackedFunction } from 'reactiveweb/function';
 import { REGULATORY_TYPE_ID } from 'frontend-gelinkt-notuleren/utils/constants';
 
 export default class DocumentAttachmentsComponent extends Component {
   constructor(...args) {
     super(...args);
-    this.fetchAttachments.perform();
+    this.store.findRecord('concept', REGULATORY_TYPE_ID);
   }
 
   @service store;
   @service intl;
-  @tracked attachments;
   @tracked decisions;
   regulatoryTypeId = REGULATORY_TYPE_ID;
+
+  attachmentData = trackedFunction(this, async () => {
+    return this.args.documentContainer.attachments;
+  });
+
+  get attachments() {
+    return this.attachmentData.value ?? [];
+  }
 
   updateAttachmentIsRegulatory = task(async (attachment, isRegulatory) => {
     if (!isRegulatory) {
@@ -35,14 +43,6 @@ export default class DocumentAttachmentsComponent extends Component {
     await attachment.save();
   });
 
-  fetchAttachments = task(async () => {
-    this.attachments = await this.store.query('attachment', {
-      page: { size: 100 },
-      'filter[document-container][:id:]': this.args.documentContainer.id,
-      include: 'type',
-    });
-  });
-
   uploadedAttachement = task(async (fileId) => {
     const file = await this.store.findRecord('file', fileId);
     const documentContainer = await this.args.documentContainer;
@@ -55,9 +55,6 @@ export default class DocumentAttachmentsComponent extends Component {
     }
 
     await newAttachment.save();
-
-    //there has to be a better way to do this
-    await this.fetchAttachments.perform();
   });
 
   deleteAttachment = task(async (attachment) => {
