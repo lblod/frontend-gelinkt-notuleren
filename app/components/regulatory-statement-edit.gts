@@ -22,7 +22,6 @@ import AuPill from '@appuniversum/ember-appuniversum/components/au-pill';
 import AuButton from '@appuniversum/ember-appuniversum/components/au-button';
 import AuBodyContainer from '@appuniversum/ember-appuniversum/components/au-body-container';
 import AuIcon from '@appuniversum/ember-appuniversum/components/au-icon';
-import DatePopoverContainer from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/date/floating-date-container';
 
 import {
   em,
@@ -81,7 +80,6 @@ import {
 import { emberApplication } from '@lblod/ember-rdfa-editor/plugins/ember-application';
 import { highlight } from '@lblod/ember-rdfa-editor/plugins/highlight/marks/highlight';
 import { color } from '@lblod/ember-rdfa-editor/plugins/color/marks/color';
-import { getActiveEditableNode } from '@lblod/ember-rdfa-editor/plugins/_private/editable-node';
 import type { Option } from '@lblod/ember-rdfa-editor/utils/_private/option';
 import {
   templateComment,
@@ -129,30 +127,14 @@ import {
   snippet,
   snippetView,
 } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/snippet-plugin/nodes/snippet';
-import SnippetInsert from '@lblod/ember-rdfa-editor-lblod-plugins/components/snippet-plugin/snippet-insert-rdfa';
 import { variableAutofillerPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/plugins/autofiller';
 import { SAY } from '@lblod/ember-rdfa-editor-lblod-plugins/utils/constants';
 import {
   structureViewWithConfig,
   structureWithConfig,
 } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/structure-plugin/node';
-import StructureControlCard from '@lblod/ember-rdfa-editor-lblod-plugins/components/structure-plugin/control-card';
 import type { StructurePluginOptions } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/structure-plugin/structure-types';
 import ToolbarButton from '@lblod/ember-rdfa-editor-lblod-plugins/components/table-of-contents-plugin/toolbar-button';
-import ArticleStructureCard from '@lblod/ember-rdfa-editor-lblod-plugins/components/article-structure-plugin/article-structure-card';
-import CitationInsert from '@lblod/ember-rdfa-editor-lblod-plugins/components/citation-plugin/citation-insert';
-import CitationCard from '@lblod/ember-rdfa-editor-lblod-plugins/components/citation-plugin/citation-card';
-import DateInsert from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/date/insert';
-import DateEdit from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/date/edit';
-import CodelistEdit from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/codelist/edit';
-import LocationEdit from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/location/edit';
-import PersonEdit from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/person/edit';
-import StandardTemplateCard from '@lblod/ember-rdfa-editor-lblod-plugins/components/standard-template-plugin/card';
-import TemplateCommentInsert from '@lblod/ember-rdfa-editor-lblod-plugins/components/template-comments-plugin/insert';
-import TemplateCommentEdit from '@lblod/ember-rdfa-editor-lblod-plugins/components/template-comments-plugin/edit-card';
-import LocationInsert from '@lblod/ember-rdfa-editor-lblod-plugins/components/location-plugin/insert';
-import WorshipInsert from '@lblod/ember-rdfa-editor-lblod-plugins/components/worship-plugin/insert';
-import LmbInsert from '@lblod/ember-rdfa-editor-lblod-plugins/components/lmb-plugin/insert';
 import type StandardTemplate from '@lblod/ember-rdfa-editor-lblod-plugins/models/template';
 import type { WorshipPluginConfig } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin';
 
@@ -170,6 +152,17 @@ import type DocumentContainerModel from 'frontend-gelinkt-notuleren/models/docum
 import AppChrome from 'frontend-gelinkt-notuleren/components/app-chrome';
 import DownloadDocument from 'frontend-gelinkt-notuleren/components/download-document';
 import RdfaEditorContainer from 'frontend-gelinkt-notuleren/components/rdfa-editor-container';
+import { insertTab } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
+import { insertArticleStructures } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/article-structure-plugin/insert-entries';
+import { insertCitation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/citation-plugin/insert-entry';
+import { insertDate } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/date/insert-entry';
+import { insertLocation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/insert-location-entry';
+import { insertSnippetRdfa } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/snippet-plugin/insert-snippet-rdfa-entry';
+import { insertTemplateComment } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/template-comments-plugin/insert-entry';
+import { insertWorship } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin/insert-entry';
+import { insertLmb } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lmb-plugin/insert-entry';
+import type { EditorTab } from '@lblod/ember-rdfa-editor/components/editor-tabs';
+import { insertStandardTemplates } from 'frontend-gelinkt-notuleren/components/editor-plugins/standard-templates/insert-entry';
 import ConfirmRouteLeave from 'frontend-gelinkt-notuleren/components/confirm-route-leave';
 import humanFriendlyDate from 'frontend-gelinkt-notuleren/helpers/human-friendly-date';
 import AuModal from '@appuniversum/ember-appuniversum/components/au-modal';
@@ -178,7 +171,6 @@ import { getContextualActionGroups as locationActionsGroups } from '@lblod/ember
 import { getCodelistActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/contextual-actions/codelist';
 import { getPersonActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/contextual-actions/person';
 import { lmbModalsPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lmb-plugin';
-import userMay from 'frontend-gelinkt-notuleren/helpers/user-may';
 
 interface RegulatoryStatementEditSig {
   Args: {
@@ -312,13 +304,6 @@ export default class RegulatoryStatementEdit extends Component<RegulatoryStateme
     ];
   }
 
-  get activeNode() {
-    if (this.controller) {
-      return getActiveEditableNode(this.controller.activeEditorState);
-    }
-    return null;
-  }
-
   get config() {
     const municipality = this.defaultMunicipality;
     return {
@@ -401,6 +386,46 @@ export default class RegulatoryStatementEdit extends Component<RegulatoryStateme
         },
       },
     };
+  }
+
+  get editorTabs(): EditorTab[] {
+    const entries = [
+      {
+        type: 'group' as const,
+        title: this.intl.t('regulatory-statement.insert-tab.structures'),
+        actions: insertArticleStructures({
+          intl: this.intl,
+          options: this.config.structures,
+        }),
+      },
+      insertCitation({ config: this.config.citation }),
+      insertDate({ intl: this.intl }),
+      insertStandardTemplates(this.args.standardTemplates),
+      insertLocation({
+        config: this.config.location,
+        defaultMunicipality: this.currentSession.may(
+          'set-default-municipality-in-location-insert',
+        )
+          ? this.defaultMunicipality?.naam
+          : undefined,
+        insertPlaceholder: true,
+      }),
+      insertSnippetRdfa({ config: this.config.snippet }),
+      insertTemplateComment({ intl: this.intl }),
+    ];
+    if (this.currentSession.may('insert-editor-worship')) {
+      entries.push(insertWorship({ config: this.config.worship }));
+    }
+    if (this.currentSession.may('insert-editor-lmb')) {
+      entries.push(insertLmb({ config: this.config.lmb }));
+    }
+    return [
+      insertTab({
+        intl: this.intl,
+        enableSearch: true,
+        entries,
+      }),
+    ];
   }
 
   fetchRevisions = task(async () => {
@@ -645,6 +670,7 @@ export default class RegulatoryStatementEdit extends Component<RegulatoryStateme
       prefix='eli: http://data.europa.eu/eli/ontology# prov: http://www.w3.org/ns/prov# mandaat: http://data.vlaanderen.be/ns/mandaat# besluit: http://data.vlaanderen.be/ns/besluit# say:https://say.data.gift/ns/ dct: http://purl.org/dc/terms/ ext:http://mu.semte.ch/vocabularies/ext/'
     >
       <RdfaEditorContainer
+        @editorTabs={{this.editorTabs}}
         @rdfaEditorInit={{this.handleRdfaEditorInit}}
         @typeOfWrappingDiv='lblodgn:ReglementaireBijlage'
         @editorDocument={{this.editorDocument}}
@@ -661,81 +687,6 @@ export default class RegulatoryStatementEdit extends Component<RegulatoryStateme
             <ToolbarButton @controller={{container.controller}} />
           </div>
         </:toolbar>
-        <:sidebarCollapsible as |container|>
-          <ArticleStructureCard
-            @controller={{container.controller}}
-            @options={{this.config.structures}}
-          />
-          <CitationInsert
-            @controller={{container.controller}}
-            @config={{this.config.citation}}
-          />
-          <DateInsert @controller={{container.controller}} />
-          <StandardTemplateCard
-            @controller={{container.controller}}
-            @templates={{@standardTemplates}}
-          />
-          <TemplateCommentInsert @controller={{container.controller}} />
-          <LocationInsert
-            @controller={{container.controller}}
-            @defaultMunicipality={{if
-              (userMay 'set-default-municipality-in-location-insert')
-              (get this.defaultMunicipality 'naam')
-            }}
-            @config={{this.config.location}}
-            @insertPlaceholder={{true}}
-          />
-          {{#if (userMay 'insert-editor-worship')}}
-            <WorshipInsert
-              @controller={{container.controller}}
-              @config={{this.config.worship}}
-            />
-          {{/if}}
-          {{#if (userMay 'insert-editor-lmb')}}
-            <LmbInsert
-              @controller={{container.controller}}
-              @config={{this.config.lmb}}
-            />
-          {{/if}}
-
-          {{#if this.activeNode}}
-            <SnippetInsert
-              @controller={{container.controller}}
-              @config={{this.config.snippet}}
-              @node={{this.activeNode}}
-            />
-          {{/if}}
-        </:sidebarCollapsible>
-        <:sidebar as |container|>
-          <StructureControlCard @controller={{container.controller}} />
-          <CitationCard
-            @controller={{container.controller}}
-            @config={{this.config.citation}}
-          />
-          <DateEdit
-            @controller={{container.controller}}
-            @options={{this.config.date}}
-          />
-          {{#if this.controller}}
-            <DatePopoverContainer
-              @controller={{this.controller}}
-              @options={{this.config.date}}
-            />
-          {{/if}}
-          <CodelistEdit
-            @controller={{container.controller}}
-            @options={{this.codelistEditOptions}}
-          />
-          <LocationEdit
-            @controller={{container.controller}}
-            @options={{this.locationEditOptions}}
-          />
-          <PersonEdit
-            @controller={{container.controller}}
-            @config={{this.config.lmb}}
-          />
-          <TemplateCommentEdit @controller={{container.controller}} />
-        </:sidebar>
       </RdfaEditorContainer>
     </AuBodyContainer>
     <ConfirmRouteLeave

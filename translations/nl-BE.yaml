@@ -725,6 +725,8 @@ regulatory-statement:
   page-title: Reglementaire bijlage
   history: Historiek
   copy-parts-link: Kopieer reglementaire bijlage en onderdelen
+  insert-tab:
+    structures: Structuren
 
 signature-confirmation:
   modal-title: 'Bevestig ondertekenen van '
