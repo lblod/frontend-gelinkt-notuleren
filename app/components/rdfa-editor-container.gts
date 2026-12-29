@@ -245,6 +245,10 @@ export default class RdfaEditorContainerComponent extends Component<Sig> {
     return tabs;
   }
 
+  get hasEditorTabs() {
+    return Boolean(this.args.editorTabs);
+  }
+
   get devToolsTab() {
     return devToolsTab({
       optionGeneratorConfig: this.optionGeneratorConfigTaskified,
@@ -282,8 +286,8 @@ export default class RdfaEditorContainerComponent extends Component<Sig> {
           @editorOptions={{hash
             showPaper=true
             showToolbarBottom=false
-            showSidebarLeft=@editorTabs
-            showSidebarRight=(not @editorTabs)
+            showSidebarLeft=this.hasEditorTabs
+            showSidebarRight=(not this.hasEditorTabs)
           }}
         >
           <:toolbar as |container|>
@@ -420,7 +424,7 @@ export default class RdfaEditorContainerComponent extends Component<Sig> {
             {{/if}}
           </:default>
           <:sidebarLeft as |container|>
-            {{#if @editorTabs}}
+            {{#if this.hasEditorTabs}}
               <Sidebar
                 @useNew={{true}}
                 @controller={{container.controller}}
@@ -430,7 +434,7 @@ export default class RdfaEditorContainerComponent extends Component<Sig> {
             {{/if}}
           </:sidebarLeft>
           <:sidebarRight as |container|>
-            {{#unless @editorTabs}}
+            {{#unless this.hasEditorTabs}}
               <Sidebar as |Sidebar|>
                 {{#if (has-block 'sidebarCollapsible')}}
                   <Sidebar.Collapsible
