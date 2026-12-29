@@ -989,3 +989,6 @@ document-information-modal:
   decision-topic: Decision topic
   save: Save
   cancel: Cancel
+
+document-information-tab:
+  title: Document information

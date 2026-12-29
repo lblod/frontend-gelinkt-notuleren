@@ -447,7 +447,7 @@ export default class AgendapointsEditController extends Component<AgendapointEdi
     const config = this.config;
     const editorDocument = this.editorDocument;
     return {
-      title: 'DocumentInformatie',
+      title: this.intl.t('document-information-tab.title'),
       icon: 'tag',
       panelContent: <template>
         <AgendapointDocumentInformationTab

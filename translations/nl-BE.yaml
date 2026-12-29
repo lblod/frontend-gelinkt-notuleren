@@ -995,3 +995,5 @@ document-information-modal:
   decision-topic: Besluitonderwerp
   save: Opslaan
   cancel: Annuleren
+document-information-tab:
+  title: Documentinformatie
