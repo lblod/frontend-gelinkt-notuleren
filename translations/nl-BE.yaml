@@ -53,6 +53,8 @@ attachments:
   return: Document
   attach: Voeg een bestand toe
   drag: Sleep de bestanden naar hier om toe te voegen
+  filename: Bestandsnaam
+  filesize: Bestandsgrootte
   delete: Verwijderen
   type: Type
   decision: Besluit

@@ -4,8 +4,7 @@ import type SayController from '@lblod/ember-rdfa-editor/core/say-controller';
 import type { EditorTab } from '@lblod/ember-rdfa-editor/components/editor-tabs';
 import type IntlService from 'ember-intl/services/intl';
 import type DocumentContainerModel from 'frontend-gelinkt-notuleren/models/document-container';
-import type { AttachmentDecision } from 'frontend-gelinkt-notuleren/components/document-attachments';
-import AttachmentsTabUI from './tab-ui';
+import AttachmentsTabUI, { type AttachmentDecision } from './tab-ui';
 
 export const attachmentsTab = ({
   intl,

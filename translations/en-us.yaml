@@ -53,6 +53,8 @@ attachments:
   return: Document
   attach: Attach a file
   drag: Drag a file here to attach it
+  filename: Filename
+  filesize: Filesize
   delete: Delete
   type: Type
   decision: Decision
